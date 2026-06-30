@@ -112,7 +112,6 @@ const Home = () => {
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
-<<<<<<< HEAD
   const { data: reviews = [] } = useQuery({
     queryKey: ['reviews'],
     queryFn: async () => {
@@ -136,8 +135,6 @@ const Home = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-=======
->>>>>>> e45c416b136895de83fc4dbc9e1eabb2ebde712c
   const pestCategories = [
     { name: "Cockroaches", path: "cockroaches", icon: <FaBugs size={32} color="#2A329F" /> },
     { name: "Termites", path: "termites", icon: <FaBug size={32} color="#2A329F" /> },
@@ -364,8 +361,6 @@ const Home = () => {
 
       </div>
 
-<<<<<<< HEAD
-=======
       {/* Inspection Section */}
       <section className="inspection-section" style={{ padding: '60px 20px', background: 'linear-gradient(135deg, var(--secondary, #2A329F) 0%, #1e2475 100%)', color: 'white', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: 0, right: 0, opacity: 0.1, transform: 'scale(1.5) translate(10%, -10%)' }}>
@@ -400,7 +395,6 @@ const Home = () => {
         </div>
       </section>
 
->>>>>>> e45c416b136895de83fc4dbc9e1eabb2ebde712c
 
 
       {/* Custom Products Section */}
