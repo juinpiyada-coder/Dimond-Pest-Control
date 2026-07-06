@@ -8,6 +8,7 @@ import { FaBed } from 'react-icons/fa';
 import { useQuery } from '@tanstack/react-query';
 import { apiCall } from '../utils/api';
 import CookieConsent from '../components/CookieConsent';
+import Chatbot from '../components/Chatbot';
 
 import slider1 from '../assets/slider/slider-1.png';
 import slider2 from '../assets/slider/slider-2.png';
@@ -625,6 +626,7 @@ const Home = () => {
       </div>
 
       <CookieConsent />
+      <Chatbot />
     </div>
   );
 };
