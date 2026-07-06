@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, Calendar, Clock, CreditCard, ChevronRight, CheckCircle, ShieldAlert } from 'lucide-react';
+import { Camera, Calendar, Clock, CreditCard, ChevronRight, CheckCircle, ShieldAlert, MapPin, Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiCall } from '../utils/api';
 
@@ -10,6 +10,8 @@ const BookService = () => {
   const [step, setStep] = useState(1);
   const [services, setServices] = useState([]);
   const [loadingServices, setLoadingServices] = useState(true);
+  const [addresses, setAddresses] = useState([]);
+  const [loadingAddresses, setLoadingAddresses] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
@@ -18,7 +20,10 @@ const BookService = () => {
     date: '',
     time: '',
     paymentMethod: '',
-    image_data: null
+    image_data: null,
+    address_id: '',
+    useNewAddress: false,
+    newAddress: { address_line1: '', address_line2: '', city: '', state: '', pincode: '' }
   });
 
   useEffect(() => {
@@ -54,7 +59,27 @@ const BookService = () => {
       }
     };
     
+    const fetchAddresses = async (userId) => {
+      try {
+        const res = await apiCall('/addresses');
+        if (Array.isArray(res)) {
+          const userAddresses = res.filter(a => a.user_id === userId);
+          setAddresses(userAddresses);
+          if (userAddresses.length > 0) {
+            setFormData(prev => ({ ...prev, address_id: userAddresses[0].address_id, useNewAddress: false }));
+          } else {
+            setFormData(prev => ({ ...prev, useNewAddress: true }));
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load addresses:', err);
+      } finally {
+        setLoadingAddresses(false);
+      }
+    };
+
     fetchServices();
+    fetchAddresses(loggedInUser.user_id || loggedInUser.id);
   }, [navigate]);
 
   const handleNext = () => setStep(step + 1);
@@ -101,7 +126,6 @@ const BookService = () => {
       const payload = {
         customer_id: user.user_id || user.id,
         service_id: formData.service_id,
-        address_id: 1, // Placeholder until address selection is built
         booking_reference: `DPC-${Math.floor(100000 + Math.random() * 900000)}`,
         booking_date: formData.date,
         booking_time: formData.time,
@@ -109,6 +133,12 @@ const BookService = () => {
         total_amount: selectedService ? selectedService.base_price : 0,
         notes: `Payment Method: ${formData.paymentMethod}`
       };
+
+      if (formData.useNewAddress) {
+        payload.address = formData.newAddress;
+      } else {
+        payload.address_id = formData.address_id;
+      }
 
       const result = await apiCall('/bookings', 'POST', payload);
       
@@ -240,12 +270,92 @@ const BookService = () => {
                 </div>
 
                 <div className="form-group" style={{ marginTop: '1.5rem' }}>
-                  <label style={{ color: '#64748b', fontSize: '0.875rem' }}><ShieldAlert size={16} /> Service address will default to your primary profile address.</label>
+                  <label><MapPin size={18} /> Service Address</label>
+                  {loadingAddresses ? (
+                    <div style={{ color: '#64748b', fontSize: '0.9rem', padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '0.5rem' }}>Loading addresses...</div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
+                      {addresses.length > 0 && addresses.map(addr => (
+                        <label 
+                          key={addr.address_id}
+                          style={{
+                            display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '1rem', 
+                            border: !formData.useNewAddress && formData.address_id === addr.address_id ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                            borderRadius: '0.5rem', cursor: 'pointer',
+                            backgroundColor: !formData.useNewAddress && formData.address_id === addr.address_id ? '#eff6ff' : 'white'
+                          }}
+                        >
+                          <input 
+                            type="radio" 
+                            name="addressSelection" 
+                            checked={!formData.useNewAddress && formData.address_id === addr.address_id}
+                            onChange={() => setFormData({...formData, useNewAddress: false, address_id: addr.address_id})}
+                            style={{ marginTop: '0.25rem' }}
+                          />
+                          <div>
+                            <div style={{ fontWeight: 600, color: '#0f172a' }}>{addr.address_line1}</div>
+                            {addr.address_line2 && <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{addr.address_line2}</div>}
+                            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{addr.city}, {addr.state} {addr.pincode}</div>
+                          </div>
+                        </label>
+                      ))}
+
+                      <label 
+                        style={{
+                          display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '1rem', 
+                          border: formData.useNewAddress ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                          borderRadius: '0.5rem', cursor: 'pointer',
+                          backgroundColor: formData.useNewAddress ? '#eff6ff' : 'white'
+                        }}
+                      >
+                        <input 
+                          type="radio" 
+                          name="addressSelection" 
+                          checked={formData.useNewAddress}
+                          onChange={() => setFormData({...formData, useNewAddress: true})}
+                          style={{ marginTop: '0.25rem' }}
+                        />
+                        <div style={{ fontWeight: 600, color: '#0f172a' }}>Add New Address</div>
+                      </label>
+
+                      {formData.useNewAddress && (
+                        <div style={{ padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '0.5rem', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                          <input 
+                            type="text" required={formData.useNewAddress} className="form-control" placeholder="Address Line 1 *" 
+                            value={formData.newAddress.address_line1} 
+                            onChange={(e) => setFormData({...formData, newAddress: {...formData.newAddress, address_line1: e.target.value}})} 
+                          />
+                          <input 
+                            type="text" className="form-control" placeholder="Address Line 2 (Optional)" 
+                            value={formData.newAddress.address_line2} 
+                            onChange={(e) => setFormData({...formData, newAddress: {...formData.newAddress, address_line2: e.target.value}})} 
+                          />
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <input 
+                              type="text" required={formData.useNewAddress} className="form-control" placeholder="City *" 
+                              value={formData.newAddress.city} 
+                              onChange={(e) => setFormData({...formData, newAddress: {...formData.newAddress, city: e.target.value}})} 
+                            />
+                            <input 
+                              type="text" required={formData.useNewAddress} className="form-control" placeholder="State *" 
+                              value={formData.newAddress.state} 
+                              onChange={(e) => setFormData({...formData, newAddress: {...formData.newAddress, state: e.target.value}})} 
+                            />
+                          </div>
+                          <input 
+                            type="text" required={formData.useNewAddress} className="form-control" placeholder="ZIP / Pincode *" 
+                            value={formData.newAddress.pincode} 
+                            onChange={(e) => setFormData({...formData, newAddress: {...formData.newAddress, pincode: e.target.value}})} 
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="form-actions space-between">
                   <button type="button" className="btn btn-secondary" onClick={handlePrev}>Back</button>
-                  <button type="button" className="btn btn-primary" onClick={handleNext} disabled={!formData.date || !formData.time}>
+                  <button type="button" className="btn btn-primary" onClick={handleNext} disabled={!formData.date || !formData.time || (formData.useNewAddress ? (!formData.newAddress.address_line1 || !formData.newAddress.city || !formData.newAddress.state || !formData.newAddress.pincode) : !formData.address_id)}>
                     Next Step <ChevronRight size={18} />
                   </button>
                 </div>

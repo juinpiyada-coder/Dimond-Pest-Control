@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { FiSave, FiX, FiCheck, FiAlertCircle } from 'react-icons/fi';
+import { FiSave, FiX, FiCheck, FiAlertCircle, FiMail } from 'react-icons/fi';
 import { apiCall } from '../../utils/api';
+import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+
 
 const GuaranteeCardDataEntry = ({ entityId, onClose }) => {
   const [formData, setFormData] = useState({ customer_id: '', booking_id: '', warranty_period: '', treatment_date: '', treatment_type: '', enquiry_no: '' });
@@ -55,6 +57,71 @@ const GuaranteeCardDataEntry = ({ entityId, onClose }) => {
     }
   };
 
+  const handleSaveAndEmail = async (e) => {
+    e.preventDefault();
+    if (!formData.customer_id) {
+      setError('Customer ID is required');
+      return;
+    }
+    
+    setLoading(true);
+    setError('');
+    setSuccess('');
+    
+    try {
+      let result;
+      if (entityId) {
+        result = await apiCall('/guarantee-cards/' + entityId, 'PUT', formData);
+      } else {
+        result = await apiCall('/guarantee-cards', 'POST', formData);
+      }
+      if (result && result.error) throw new Error(result.error);
+      
+      const customer = await apiCall(`/users/${formData.customer_id}`);
+      if (!customer || !customer.email) throw new Error('Customer does not have a registered email address.');
+      
+      const pdfBytes = await fetch('/Adobe Scan 26 Jun 2026.pdf').then(res => res.arrayBuffer());
+      const pdfDoc = await PDFDocument.load(pdfBytes);
+      const pages = pdfDoc.getPages();
+      const firstPage = pages[0];
+      
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const color = rgb(0, 0, 0);
+      const size = 12;
+      
+      // Approximate coordinates (can be adjusted by user)
+      firstPage.drawText(formData.enquiry_no || '', { x: 150, y: 600, size, font, color });
+      firstPage.drawText(formData.treatment_date || '', { x: 400, y: 600, size, font, color });
+      firstPage.drawText(formData.warranty_period || '', { x: 200, y: 550, size, font, color });
+      firstPage.drawText(formData.treatment_type || '', { x: 200, y: 500, size, font, color });
+      
+      const pdfBase64 = await pdfDoc.saveAsBase64();
+      
+      const emailPayload = {
+        to: customer.email,
+        subject: 'Your Guarantee Card from Diamond Pest Control',
+        body: 'Dear Customer,\n\nPlease find attached your guarantee card for the recent treatment.\n\nBest Regards,\nDiamond Pest Control',
+        attachments: [{
+          name: 'Guarantee_Card.pdf',
+          type: 'application/pdf',
+          data: pdfBase64
+        }]
+      };
+      
+      const emailRes = await apiCall('/admin/send-email', 'POST', emailPayload);
+      if (emailRes && emailRes.error) throw new Error(emailRes.error);
+      if (emailRes && emailRes.failed > 0) throw new Error('Failed to send email via SMTP.');
+      
+      setSuccess('Saved and Email sent successfully!');
+      setTimeout(() => onClose(), 2000);
+      
+    } catch (err) {
+      setError(err.message || 'Failed to save and email');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (fetching) return <div style={{ padding: '3rem', textAlign: 'center' }}>Loading...</div>;
 
   return (
@@ -77,8 +144,11 @@ const GuaranteeCardDataEntry = ({ entityId, onClose }) => {
           
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', paddingTop: '1.5rem', borderTop: '1px solid #f1f5f9' }}>
             <button type='button' onClick={onClose} style={{ padding: '0.75rem 1.5rem', borderRadius: '0.5rem', border: '1px solid #cbd5e1', cursor: 'pointer' }}>Cancel</button>
-            <button type='submit' disabled={loading} style={{ padding: '0.75rem 1.5rem', borderRadius: '0.5rem', backgroundColor: '#2563eb', color: 'white', border: 'none', cursor: loading ? 'not-allowed' : 'pointer' }}>
+            <button type='submit' disabled={loading} style={{ padding: '0.75rem 1.5rem', borderRadius: '0.5rem', backgroundColor: '#2563eb', color: 'white', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <FiSave /> {loading ? 'Saving...' : 'Save'}
+            </button>
+            <button type='button' onClick={handleSaveAndEmail} disabled={loading} style={{ padding: '0.75rem 1.5rem', borderRadius: '0.5rem', backgroundColor: '#059669', color: 'white', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <FiMail /> {loading ? 'Processing...' : 'Save & Email PDF'}
             </button>
           </div>
         </form>

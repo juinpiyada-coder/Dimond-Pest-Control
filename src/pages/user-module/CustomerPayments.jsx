@@ -50,79 +50,82 @@ const CustomerPayments = ({ user }) => {
 
   return (
     <div>
-      <div style={{ marginBottom: '3rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <div style={{ width: '48px', height: '48px', borderRadius: '1rem', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(239, 68, 68, 0.3)' }}>
-          <CreditCard size={24} color="white" />
-        </div>
-        <div>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, margin: '0 0 0.25rem 0', color: '#0f172a' }}>Payment History</h1>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '1.05rem' }}>View past transactions and invoices.</p>
+      <div className="dashboard-page-header-between">
+        <div className="dashboard-page-header-flex" style={{ marginBottom: 0 }}>
+          <div className="dashboard-header-icon bg-gradient-purple">
+            <CreditCard size={24} color="white" />
+          </div>
+          <div>
+            <h1 className="dashboard-page-title">Payment History</h1>
+            <p className="dashboard-page-subtitle">View and download your past transaction receipts.</p>
+          </div>
         </div>
       </div>
       
-      {payments.length === 0 ? (
-        <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.7)', backdropFilter: 'blur(10px)', borderRadius: '1.5rem', border: '1px solid white', padding: '5rem 2rem', textAlign: 'center', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.05)' }}>
-          <div style={{ width: '80px', height: '80px', background: 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 2rem', boxShadow: '0 4px 15px rgba(239, 68, 68, 0.1)' }}>
-            <FileText size={40} color="#ef4444" />
+      {error ? (
+        <div className="dashboard-alert dashboard-alert-error">
+          <XCircle size={24} /> {error}
+        </div>
+      ) : payments.length === 0 ? (
+        <div className="dashboard-empty-state">
+          <div className="dashboard-empty-icon bg-gradient-purple">
+            <CreditCard size={40} className="text-white" />
           </div>
-          <h3 style={{ fontSize: '1.5rem', color: '#0f172a', margin: '0 0 0.75rem 0', fontWeight: 700 }}>No payment history</h3>
-          <p style={{ color: '#64748b', margin: '0', fontSize: '1.1rem' }}>You haven't made any payments yet.</p>
+          <h3 className="dashboard-empty-title">No payments found</h3>
+          <p className="dashboard-empty-desc">You haven't made any payments yet. All your future transaction receipts will appear here.</p>
         </div>
       ) : (
-        <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)', backdropFilter: 'blur(10px)', borderRadius: '1.5rem', border: '1px solid white', overflow: 'hidden', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.05)' }}>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '700px' }}>
+        <div className="dashboard-table-container">
+          <div className="dashboard-table-wrapper">
+            <table className="dashboard-table">
               <thead>
-                <tr style={{ borderBottom: '1px solid rgba(0,0,0,0.05)', backgroundColor: 'rgba(248, 250, 252, 0.5)' }}>
-                  <th style={{ padding: '1.25rem 1.5rem', color: '#475569', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Payment ID</th>
-                  <th style={{ padding: '1.25rem 1.5rem', color: '#475569', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Booking Ref</th>
-                  <th style={{ padding: '1.25rem 1.5rem', color: '#475569', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Amount</th>
-                  <th style={{ padding: '1.25rem 1.5rem', color: '#475569', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Method</th>
-                  <th style={{ padding: '1.25rem 1.5rem', color: '#475569', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Payment Method</th>
+                  <th>Status</th>
+                  <th style={{ textAlign: 'right' }}>Receipt</th>
                 </tr>
               </thead>
               <tbody>
-                {payments.map((payment, index) => (
-                  <tr key={payment.payment_id || index} style={{ borderBottom: '1px solid rgba(0,0,0,0.03)', transition: 'background-color 0.2s' }} onMouseOver={e => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 1)'} onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}>
-                    <td style={{ padding: '1.25rem 1.5rem', color: '#0f172a', fontWeight: 700, fontSize: '1.05rem' }}>
-                      #{payment.payment_id}
+                {payments.map(payment => (
+                  <tr key={payment.payment_id}>
+                    <td style={{ color: '#475569', fontWeight: 600 }}>
+                      {payment.transaction_id || `TXN-${payment.payment_id}`}
                     </td>
-                    <td style={{ padding: '1.25rem 1.5rem', color: '#64748b', fontWeight: 600 }}>
-                      {payment.booking_reference}
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#334155', fontWeight: 500 }}>
+                        <Calendar size={14} color="#94a3b8" /> 
+                        {new Date(payment.payment_date || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
+                      </div>
                     </td>
-                    <td style={{ padding: '1.25rem 1.5rem', color: '#0f172a', fontWeight: 800, fontSize: '1.1rem' }}>
+                    <td style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.1rem' }}>
                       ₹{Number(payment.amount || 0).toFixed(2)}
                     </td>
-                    <td style={{ padding: '1.25rem 1.5rem' }}>
-                      <span style={{ 
-                        padding: '0.35rem 0.75rem', 
-                        backgroundColor: '#f1f5f9', 
-                        color: '#475569', 
-                        borderRadius: '0.5rem', 
-                        fontSize: '0.85rem', 
-                        fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.025em'
-                      }}>
-                        {payment.payment_method || 'CASH'}
-                      </span>
+                    <td style={{ color: '#64748b', fontWeight: 500, textTransform: 'capitalize' }}>
+                      {payment.payment_method?.replace('_', ' ') || 'Online'}
                     </td>
-                    <td style={{ padding: '1.25rem 1.5rem' }}>
-                      <span style={{ 
-                        padding: '0.35rem 0.75rem', 
-                        backgroundColor: payment.payment_status === 'COMPLETED' ? '#d1fae5' : '#fef3c7', 
-                        color: payment.payment_status === 'COMPLETED' ? '#059669' : '#d97706', 
-                        borderRadius: '2rem', 
-                        fontSize: '0.75rem', 
-                        fontWeight: 700,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        letterSpacing: '0.025em'
-                      }}>
-                        {payment.payment_status === 'COMPLETED' ? <CheckCircle size={14} /> : <Clock size={14} />}
+                    <td>
+                      <span 
+                        className="dashboard-badge"
+                        style={{ 
+                          backgroundColor: payment.payment_status === 'COMPLETED' ? '#d1fae5' : payment.payment_status === 'FAILED' ? '#fee2e2' : '#fef3c7',
+                          color: payment.payment_status === 'COMPLETED' ? '#059669' : payment.payment_status === 'FAILED' ? '#dc2626' : '#d97706'
+                        }}
+                      >
+                        {payment.payment_status === 'COMPLETED' ? <CheckCircle size={14} /> : payment.payment_status === 'FAILED' ? <XCircle size={14} /> : <Clock size={14} />}
                         {payment.payment_status || 'PENDING'}
                       </span>
+                    </td>
+                    <td style={{ textAlign: 'right' }}>
+                      <button 
+                        className="dashboard-btn-secondary"
+                        style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}
+                        title="Download Receipt"
+                      >
+                        <Download size={16} /> Receipt
+                      </button>
                     </td>
                   </tr>
                 ))}

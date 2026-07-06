@@ -56,37 +56,7 @@ const AnimatedCounter = ({ end, suffix = '' }) => {
 const Home = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const navigate = useNavigate();
-  const ribbonRef = React.useRef(null);
 
-
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const [hasDragged, setHasDragged] = useState(false);
-
-  const handleMouseDown = (e) => {
-    setIsDragging(true);
-    setHasDragged(false);
-    setStartX(e.pageX - ribbonRef.current.offsetLeft);
-    setScrollLeft(ribbonRef.current.scrollLeft);
-  };
-
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    setHasDragged(true);
-    const x = e.pageX - ribbonRef.current.offsetLeft;
-    const walk = (x - startX) * 2;
-    ribbonRef.current.scrollLeft = scrollLeft - walk;
-  };
 
   const sliderImages = [slider1, slider2, slider3, slider4, slider5];
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -323,43 +293,7 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Category Ribbon */}
-      <div style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
 
-        <div 
-          ref={ribbonRef} 
-          className="fk-category-ribbon" 
-          style={{ overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none', display: 'flex', padding: '15px 40px', scrollBehavior: isDragging ? 'auto' : 'smooth', cursor: isDragging ? 'grabbing' : 'grab' }}
-          onMouseDown={handleMouseDown}
-          onMouseLeave={handleMouseLeave}
-          onMouseUp={handleMouseUp}
-          onMouseMove={handleMouseMove}
-        >
-          <style dangerouslySetInnerHTML={{__html: `.fk-category-ribbon::-webkit-scrollbar { display: none; }`}} />
-          <div className="fk-category-item" style={{ flexShrink: 0 }} onClick={(e) => { if (hasDragged) { e.preventDefault(); e.stopPropagation(); } else { setIsSidebarOpen(true); } }}>
-            <div className="fk-category-icon-wrapper">
-              <Menu size={32} color="#2A329F" />
-            </div>
-            <span className="fk-category-text">All Pests</span>
-          </div>
-          {pestCategories.map((cat, idx) => (
-            <Link 
-              to={`/service/${cat.path}`} 
-              key={idx} 
-              className="fk-category-item" 
-              style={{ textDecoration: 'none', flexShrink: 0 }}
-              draggable={false}
-              onClick={(e) => { if (hasDragged) { e.preventDefault(); e.stopPropagation(); } }}
-            >
-              <div className="fk-category-icon-wrapper" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {cat.icon}
-              </div>
-              <span className="fk-category-text">{cat.name}</span>
-            </Link>
-          ))}
-        </div>
-
-      </div>
 
       {/* Inspection Section */}
       <section className="inspection-section" style={{ padding: '60px 20px', background: 'linear-gradient(135deg, var(--secondary, #2A329F) 0%, #1e2475 100%)', color: 'white', position: 'relative', overflow: 'hidden' }}>
@@ -368,7 +302,7 @@ const Home = () => {
         </div>
         <div className="container" style={{ position: 'relative', zIndex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '30px' }}>
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} style={{ flex: '1 1 500px' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '15px', lineHeight: 1.2 }}>Need a Professional Pest Inspection?</h2>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '15px', lineHeight: 1.2, color: 'white' }}>Need a Professional Pest Inspection?</h2>
             <p style={{ fontSize: '1.1rem', opacity: 0.9, marginBottom: '25px', maxWidth: '600px', lineHeight: 1.6 }}>
               Don't let pests take over your home or business. Schedule a comprehensive inspection with our experts today and get a customized treatment plan.
             </p>
@@ -384,7 +318,7 @@ const Home = () => {
           
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
             <div style={{ background: 'rgba(255,255,255,0.1)', padding: '30px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.2)', width: '100%', maxWidth: '400px' }}>
-              <h3 style={{ fontSize: '1.4rem', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '10px' }}>What to expect?</h3>
+              <h3 style={{ fontSize: '1.4rem', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '10px', color: 'white' }}>What to expect?</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}><Search size={24} color="var(--primary, #FFEE00)" style={{ flexShrink: 0, marginTop: '2px' }} /> <span>Thorough property assessment inside and out</span></li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}><Bug size={24} color="var(--primary, #FFEE00)" style={{ flexShrink: 0, marginTop: '2px' }} /> <span>Identification of pest types and entry points</span></li>

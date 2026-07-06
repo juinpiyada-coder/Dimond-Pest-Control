@@ -14,67 +14,37 @@ const CustomerOverview = ({ onNavigate, user }) => {
 
   return (
     <div>
-      <div style={{ marginBottom: '3rem', position: 'relative' }}>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, margin: '0 0 0.5rem 0', background: 'linear-gradient(135deg, #0f172a 0%, #334155 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Welcome back, {user?.full_name?.split(' ')[0] || 'User'}!</h1>
-        <p style={{ margin: 0, color: '#64748b', fontSize: '1.1rem' }}>Manage your account settings and track your services.</p>
+      <div className="dashboard-page-header">
+        <h1 className="dashboard-page-title dashboard-page-title-gradient">
+          Welcome back, {user?.full_name?.split(' ')[0] || 'User'}!
+        </h1>
+        <p className="dashboard-page-subtitle">Manage your account settings and track your services.</p>
       </div>
       
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+      <div className="dashboard-grid">
         {cards.map((card, index) => {
           
           const CardContent = (
-            <div 
-              style={{ 
-                display: 'flex', 
-                flexDirection: 'column',
-                padding: '2rem', 
-                backgroundColor: 'rgba(255, 255, 255, 0.7)', 
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255,255,255,1)', 
-                borderRadius: '1.25rem', 
-                textDecoration: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01)',
-                height: '100%'
-              }}
-              onMouseOver={(e) => { 
-                e.currentTarget.style.transform = 'translateY(-6px)'; 
-                e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)'; 
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)';
-              }}
-              onMouseOut={(e) => { 
-                e.currentTarget.style.transform = 'translateY(0)'; 
-                e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01)'; 
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,1)';
-              }}
-            >
-              <div style={{ 
-                width: '56px', 
-                height: '56px', 
-                borderRadius: '1rem', 
-                background: card.gradient,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '1.5rem',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-              }}>
+            <div className="dashboard-card">
+              <div 
+                className="dashboard-card-icon"
+                style={{ background: card.gradient }}
+              >
                 {card.icon}
               </div>
               <div>
-                <h2 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem', color: '#0f172a', fontWeight: 700 }}>{card.title}</h2>
-                <p style={{ margin: 0, color: '#64748b', fontSize: '0.95rem', lineHeight: 1.5 }}>{card.description}</p>
+                <h2 className="dashboard-card-title">{card.title}</h2>
+                <p className="dashboard-card-desc">{card.description}</p>
               </div>
             </div>
           );
 
           if (card.link) {
-            return <Link to={card.link} key={index} style={{ textDecoration: 'none' }}>{CardContent}</Link>;
+            return <Link to={card.link} key={index} className="no-underline block">{CardContent}</Link>;
           }
 
           return (
-            <div key={index} onClick={() => onNavigate(card.id)} style={{ height: '100%' }}>
+            <div key={index} onClick={() => onNavigate(card.id)} className="h-full block">
               {CardContent}
             </div>
           );
