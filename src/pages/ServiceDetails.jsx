@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Shield, Bug } from 'lucide-react';
+import { ArrowRight, CheckCircle, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { apiCall } from '../utils/api';
+import SEO from '../components/SEO';
 
 const ServiceDetails = () => {
   const { name } = useParams();
@@ -88,6 +89,11 @@ const ServiceDetails = () => {
 
   return (
     <div className="service-details-page">
+      <SEO 
+        title={`${service.service_name} Control & Treatment in Kolkata | Diamond Pest Control`}
+        description={service.description?.substring(0, 160) || `Professional ${service.service_name} services in Kolkata across Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake, New Town and surrounding areas.`}
+        keywords={`Pest Control Golf Green, Pest Control Jadavpur, Pest Control Tollygunge, Pest Control Garia, Pest Control Gariahat, Pest Control Dhakuria, Pest Control Kasba, Pest Control Ballygunge, Pest Control Lake Gardens, Pest Control Bansdroni, Pest Control Behala, Pest Control New Alipore, Pest Control Alipore, Pest Control Park Circus, Pest Control Rash Behari, Pest Control Kalighat, Pest Control Santoshpur, Pest Control Joka, Pest Control Dum Dum, Pest Control Salt Lake, Pest Control Rajarhat, Pest Control New Town, Pest Control Kestopur, Pest Control Baguiati, Pest Control Lake Town, Pest Control Shyambazar, Pest Control Maniktala, Pest Control Sealdah, Pest Control Tangra, Pest Control Topsia, ${service.service_name} Kolkata, ${service.service_name} control`}
+      />
       <style>{`
         .service-details-header {
           padding: 60px 0;

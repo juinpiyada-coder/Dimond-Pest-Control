@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/blog.js": {
+      "includeFiles": "dist/index.html"
+    }
+  },
   "redirects": [
     {
       "source": "/example-old-path",
@@ -7,6 +12,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/blog/:id",
+      "destination": "/api/blog.js?id=:id"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

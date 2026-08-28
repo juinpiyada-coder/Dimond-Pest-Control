@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchGlobalData } from './store/slices/globalSlice';
 import { BrowserRouter as Router, Routes, Route, Outlet, Navigate } from 'react-router-dom';
 import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
@@ -37,10 +39,11 @@ import AboutUs from './pages/AboutUs';
 import Contact from './pages/Contact';
 import OurClients from './pages/OurClients';
 
+import FAQ from './pages/FAQ';
+
 // Placeholder Pages
 const Pricing = () => <div className="page container"><h1 className="section-title">Pricing</h1></div>;
 const PestGuide = () => <div className="page container"><h1 className="section-title">Pest Identification Guide</h1></div>;
-const FAQ = () => <div className="page container"><h1 className="section-title">FAQ</h1></div>;
 const Payment = () => <div className="page container"><h1 className="section-title">Payment Page</h1></div>;
 const Reviews = () => <div className="page container"><h1 className="section-title">Reviews</h1></div>;
 
@@ -56,37 +59,19 @@ const MainLayout = () => {
   );
 };
 
-export const SettingsContext = React.createContext({});
-export const MenuContext = React.createContext([]);
-
 function App() {
-  const [loading, setLoading] = useState(true);
-  const [settings, setSettings] = useState({});
-  const [menus, setMenus] = useState([]);
+  const dispatch = useDispatch();
+  const { loading } = useSelector(state => state.global);
 
   React.useEffect(() => {
-    Promise.all([
-      fetch(import.meta.env.VITE_API_BASE_URL + '/settings').then(r => r.json()),
-      fetch(import.meta.env.VITE_API_BASE_URL + '/menus').then(r => r.json())
-    ])
-    .then(([settingsData, menusData]) => {
-      setSettings(settingsData);
-      setMenus(Array.isArray(menusData) ? menusData : []);
-      setLoading(false);
-    })
-    .catch(err => {
-      console.error("Failed to fetch global data:", err);
-      setLoading(false);
-    });
-  }, []);
+    dispatch(fetchGlobalData());
+  }, [dispatch]);
 
   if (loading) {
     return <FifaLoader />;
   }
 
   return (
-    <SettingsContext.Provider value={settings}>
-    <MenuContext.Provider value={menus}>
       <Router>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="colored" />
       <Routes>
@@ -133,8 +118,6 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </Router>
-    </MenuContext.Provider>
-    </SettingsContext.Provider>
   );
 }
 

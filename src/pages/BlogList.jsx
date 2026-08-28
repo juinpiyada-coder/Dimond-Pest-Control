@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { apiCall } from '../utils/api';
+import { apiCall, getBlogSlug } from '../utils/api';
 import { Calendar, ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const BlogList = () => {
   const [blogs, setBlogs] = useState([]);
@@ -25,6 +26,12 @@ const BlogList = () => {
 
   return (
     <div className="page container" style={{ padding: '4rem 1rem' }}>
+      <SEO 
+        title="Pest Control Blog & Guides | Kolkata Pest Advice (Golf Green, Jadavpur, Garia, Salt Lake)" 
+        description="Read latest pest control articles, DIY vs professional guides, termite solutions, and prevention tips across Kolkata, Golf Green, Jadavpur, Garia, Kasba, Behala, Salt Lake & New Town."
+        keywords="pest control blog Kolkata, termite tips, cockroach eradication guide, pest control Golf Green, pest control Jadavpur, pest control Garia, pest control Salt Lake"
+        url="/blog"
+      />
       <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
         <h1 className="section-title">Our Latest News & Tips</h1>
         <p style={{ color: '#6b7280', fontSize: '1.125rem', maxWidth: '600px', margin: '0 auto' }}>
@@ -46,7 +53,7 @@ const BlogList = () => {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '2rem' }}>
         {blogs.map(blog => (
-          <div key={blog.blog_id} style={{ display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)', transition: 'transform 0.2s', border: '1px solid #e5e7eb' }}>
+          <div key={blog.blog_id || blog.id} style={{ display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)', transition: 'transform 0.2s', border: '1px solid #e5e7eb' }}>
             <div style={{ height: '200px', backgroundColor: '#f3f4f6', overflow: 'hidden' }}>
               {blog.featured_image ? (
                 <img src={blog.featured_image} alt={blog.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -66,10 +73,10 @@ const BlogList = () => {
               </h3>
               
               <p style={{ color: '#4b5563', marginBottom: '1.5rem', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', flexGrow: 1 }}>
-                {blog.short_description || blog.content.substring(0, 120) + '...'}
+                {blog.short_description || (blog.content ? blog.content.substring(0, 120) + '...' : '')}
               </p>
               
-              <Link to={`/blog/${blog.blog_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#4f46e5', fontWeight: 600, textDecoration: 'none', marginTop: 'auto' }}>
+              <Link to={`/blog/${getBlogSlug(blog)}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#4f46e5', fontWeight: 600, textDecoration: 'none', marginTop: 'auto' }}>
                 Read Article <ArrowRight size={16} />
               </Link>
             </div>

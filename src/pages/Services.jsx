@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, ShieldAlert, Clock, Bug } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { apiCall } from '../utils/api';
+import SEO from '../components/SEO';
 
 const Services = () => {
   const [services, setServices] = useState([]);
@@ -77,6 +78,12 @@ const Services = () => {
 
   return (
     <div className="services-page relative">
+      <SEO 
+        title="Best Pest Control Services in Kolkata | Diamond Pest Control"
+        description="Comprehensive residential and commercial pest control services in Kolkata. Certified treatments for termites, cockroaches, bed bugs, mosquitoes, and rodents across Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake & New Town."
+        keywords="Pest Control Golf Green, Pest Control Jadavpur, Pest Control Tollygunge, Pest Control Garia, Pest Control Gariahat, Pest Control Dhakuria, Pest Control Kasba, Pest Control Ballygunge, Pest Control Lake Gardens, Pest Control Bansdroni, Pest Control Behala, Pest Control New Alipore, Pest Control Alipore, Pest Control Park Circus, Pest Control Rash Behari, Pest Control Kalighat, Pest Control Santoshpur, Pest Control Joka, Pest Control Dum Dum, Pest Control Salt Lake, Pest Control Rajarhat, Pest Control New Town, Pest Control Kestopur, Pest Control Baguiati, Pest Control Lake Town, Pest Control Shyambazar, Pest Control Maniktala, Pest Control Sealdah, Pest Control Tangra, Pest Control Topsia, Pest control services Kolkata, Termite treatment Kolkata, Cockroach control Kolkata"
+        url="/services"
+      />
       {/* Page Header */}
       <div className="page-header">
         <div className="container">

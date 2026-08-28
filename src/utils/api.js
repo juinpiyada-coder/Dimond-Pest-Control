@@ -31,3 +31,17 @@ export const apiCall = async (endpoint, method = 'GET', body = null) => {
   return data;
 };
 
+export const getBlogSlug = (blog) => {
+  if (!blog) return '';
+  if (typeof blog === 'string') {
+    return blog.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+  }
+  if (blog.slug && typeof blog.slug === 'string' && blog.slug.trim()) {
+    return blog.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+  }
+  if (blog.title && typeof blog.title === 'string' && blog.title.trim()) {
+    return blog.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+  }
+  return String(blog.blog_id || blog.id || 'post');
+};
+

@@ -3,6 +3,7 @@ import { apiCall } from '../utils/api';
 import { toast } from 'react-toastify';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import SEO from '../components/SEO';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -63,6 +64,12 @@ const Contact = () => {
 
   return (
     <div className="bg-light pb-12" style={{ paddingBottom: '60px' }}>
+      <SEO 
+        title="Contact Us | Best Pest Control Helpline Kolkata (Golf Green, Jadavpur, Garia, Salt Lake)" 
+        description="Get in touch with Diamond Pest Control Kolkata. Quick response and same-day pest control inspection in Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake, New Town & Rajarhat. Call +91 90519 31617."
+        keywords="contact Diamond Pest Control, pest control booking, pest control helpline Kolkata, pest control Golf Green, pest control Jadavpur, pest control Garia, pest control Salt Lake"
+        url="/contact"
+      />
       {/* Header Banner */}
       <div 
         className="contact-banner" 

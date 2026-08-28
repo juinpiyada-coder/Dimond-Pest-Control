@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import SEO from '../components/SEO';
 
 const OurClients = () => {
   const clients = [
@@ -16,6 +17,12 @@ const OurClients = () => {
 
   return (
     <div className="page-container">
+      <SEO 
+        title="Our Clients | Trusted Pest Control in Kolkata (Golf Green, Jadavpur, Garia, Salt Lake)" 
+        description="Diamond Pest Control is trusted by premier banks, government enterprises, and corporate offices across Kolkata including Biswa Bangla, SBI, Coal India, Indian Railways, and Axis Bank."
+        keywords="pest control clients Kolkata, corporate pest control, commercial pest control Kolkata, pest control Golf Green, pest control Jadavpur, pest control Salt Lake"
+        url="/clients"
+      />
       {/* Page Header */}
       <div className="page-header" style={{ padding: '60px 0', backgroundColor: 'var(--secondary)', textAlign: 'center' }}>
         <div className="container">

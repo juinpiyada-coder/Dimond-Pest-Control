@@ -9,6 +9,7 @@ const ModuleLauncher = ({ setActiveTab, preferences, setPreferences }) => {
     { id: 'bookings', label: 'Bookings', icon: <FiCalendar size={24} />, color: '#8b5cf6', bg: '#f5f3ff' },
     { id: 'employee_assignments', label: 'Assignments', icon: <FiBriefcase size={24} />, color: '#10b981', bg: '#ecfdf5' },
     { id: 'invoices', label: 'Invoices', icon: <FiFile size={24} />, color: '#6366f1', bg: '#e0e7ff' },
+    { id: 'guarantee_cards', label: 'Guarantee Cards', icon: <FiShield size={24} />, color: '#f59e0b', bg: '#fef3c7' },
     { id: 'customers', label: 'Customers', icon: <FiUsers size={24} />, color: '#ec4899', bg: '#fdf2f8' },
     { id: 'users', label: 'System Users', icon: <FiSettings size={24} />, color: '#64748b', bg: '#f8fafc' },
     { id: 'employees', label: 'Employees', icon: <FiUserCheck size={24} />, color: '#14b8a6', bg: '#f0fdfa' },

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Shield, Bug } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { apiCall } from '../utils/api';
+import SEO from '../components/SEO';
 
 const AllServices = () => {
   const navigate = useNavigate();
@@ -45,6 +46,12 @@ const AllServices = () => {
 
   return (
     <div className="all-services-page">
+      <SEO 
+        title="Our Services | Commercial & Residential Pest Control Kolkata" 
+        description="Explore our comprehensive pest control services including termite treatments, cockroach control, bed bug removal, rodent management across Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake, New Town and all Kolkata areas."
+        keywords="Pest Control Golf Green, Pest Control Jadavpur, Pest Control Tollygunge, Pest Control Garia, Pest Control Gariahat, Pest Control Dhakuria, Pest Control Kasba, Pest Control Ballygunge, Pest Control Lake Gardens, Pest Control Bansdroni, Pest Control Behala, Pest Control New Alipore, Pest Control Alipore, Pest Control Park Circus, Pest Control Rash Behari, Pest Control Kalighat, Pest Control Santoshpur, Pest Control Joka, Pest Control Dum Dum, Pest Control Salt Lake, Pest Control Rajarhat, Pest Control New Town, Pest Control Kestopur, Pest Control Baguiati, Pest Control Lake Town, Pest Control Shyambazar, Pest Control Maniktala, Pest Control Sealdah, Pest Control Tangra, Pest Control Topsia, pest control services Kolkata, termite treatment Kolkata, cockroach control, bed bugs removal, mosquito control, wood borer treatment"
+        url="/all-services"
+      />
       {/* Header */}
       <div className="page-header" style={{ padding: '60px 0', backgroundColor: 'var(--secondary)' }}>
         <div className="container">

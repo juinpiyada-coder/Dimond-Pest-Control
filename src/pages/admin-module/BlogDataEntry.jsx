@@ -101,10 +101,15 @@ const BlogDataEntry = ({ blogId, onClose }) => {
     setError('');
 
     try {
+      const payload = { ...formData };
+      
+      // The backend expects `featured_image` and handles base64 string saving.
+      // Removed the code that sets `payload.image_data` because it breaks the SQL INSERT/UPDATE.
+
       if (isEditing) {
-        await apiCall(`/blogs/${blogId}`, 'PUT', formData);
+        await apiCall(`/blogs/${blogId}`, 'PUT', payload);
       } else {
-        await apiCall('/blogs', 'POST', formData);
+        await apiCall('/blogs', 'POST', payload);
       }
       onClose(); // Triggers a refresh and goes back to grid
     } catch (err) {

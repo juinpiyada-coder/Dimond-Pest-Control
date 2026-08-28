@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Shield, CheckCircle, Award, Users, BookOpen, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import SEO from '../components/SEO';
 
 const AboutUs = () => {
   const trainingItems = [
@@ -23,6 +24,12 @@ const AboutUs = () => {
 
   return (
     <div className="page" style={{ padding: '4rem 0', backgroundColor: '#f8fafc' }}>
+      <SEO 
+        title="About Us | Government Approved Pest Control in Kolkata (Golf Green, Jadavpur, Garia, Salt Lake)" 
+        description="Learn about Diamond Pest Control, your trusted government-approved partner for safe and eco-friendly pest control in Kolkata, serving Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake, New Town & Rajarhat."
+        keywords="about Diamond Pest Control, pest control Golf Green, pest control Jadavpur, pest control Garia, pest control Salt Lake, pest control Behala, pest control experts Kolkata, eco-friendly pest control, professional exterminators"
+        url="/about"
+      />
       <div className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 1.5rem' }}>
         
         {/* Header Section */}

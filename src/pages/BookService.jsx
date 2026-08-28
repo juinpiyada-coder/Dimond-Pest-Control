@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Camera, Calendar, Clock, CreditCard, ChevronRight, CheckCircle, ShieldAlert, MapPin, Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiCall } from '../utils/api';
+import SEO from '../components/SEO';
 
 const BookService = () => {
   const navigate = useNavigate();
@@ -170,6 +171,12 @@ const BookService = () => {
 
   return (
     <div className="book-service-page">
+      <SEO 
+        title="Book Pest Control Appointment | Same Day Pest Control Kolkata (Golf Green, Jadavpur, Garia, Salt Lake)" 
+        description="Book your pest control service online with Diamond Pest Control. Fast, same-day scheduling for homes & businesses in Golf Green, Jadavpur, Tollygunge, Garia, Kasba, Behala, Salt Lake, New Town & Rajarhat."
+        keywords="book pest control online, pest control Golf Green, pest control Jadavpur, pest control Garia, pest control Salt Lake, schedule exterminator, pest control booking Kolkata"
+        url="/book"
+      />
       <div className="page-header">
         <div className="container">
           <h1>Book a Service</h1>

@@ -2,17 +2,18 @@ import React, { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ShoppingCart, Menu, User, ChevronDown, CheckCircle } from 'lucide-react';
 import { FiFacebook } from 'react-icons/fi';
+import { FaAndroid } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SettingsContext } from '../../App';
-import { apiCall } from '../../utils/api';
+import { useSelector } from 'react-redux';
+import { apiCall, getBlogSlug } from '../../utils/api';
 import FifaLoader from '../FifaLoader';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem('user') || 'null');
-  const settings = useContext(SettingsContext);
+  const { user } = useSelector(state => state.auth);
+  const { settings } = useSelector(state => state.global);
   const [isNavigating, setIsNavigating] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
@@ -63,8 +64,8 @@ const Header = () => {
       .map(s => ({ label: s.name, url: `/service/${s.name.toLowerCase().replace(/\s+/g, '-')}`, type: 'Service' }));
       
     const matchedBlogs = allData.blogs
-      .filter(b => b.title?.toLowerCase().includes(q) || b.excerpt?.toLowerCase().includes(q))
-      .map(b => ({ label: b.title, url: `/blog/${b.id}`, type: 'Blog' }));
+      .filter(b => b.title?.toLowerCase().includes(q) || b.short_description?.toLowerCase().includes(q) || b.content?.toLowerCase().includes(q))
+      .map(b => ({ label: b.title, url: `/blog/${getBlogSlug(b)}`, type: 'Blog' }));
 
     setSearchResults([...matchedPages, ...matchedServices, ...matchedBlogs].slice(0, 8)); // Max 8 results
     setShowResults(true);
@@ -79,7 +80,7 @@ const Header = () => {
       setIsNavigating(false);
       setIsMobileMenuOpen(false);
       navigate(url);
-    }, 800);
+    }, 1200);
   };
 
   const handleSearch = (e) => {
@@ -99,23 +100,6 @@ const Header = () => {
     <header className="ecom-header" style={{ position: 'relative' }}>
       {/* Top Bar (Nav Belt) */}
       <div className="ecom-nav-belt" style={{ position: 'relative' }}>
-        {/* Football Animation Container */}
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'hidden', pointerEvents: 'none', zIndex: 10, display: 'flex', alignItems: 'center' }}>
-          <motion.div
-            style={{ position: 'absolute', fontSize: '24px', display: 'flex', alignItems: 'center' }}
-            initial={{ left: '-50px' }}
-            animate={{ left: '100%' }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          >
-            <motion.div
-              animate={{ rotate: 720 }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-            >
-              ⚽
-            </motion.div>
-          </motion.div>
-        </div>
-        
         {/* Mobile Hamburger */}
         <div className="mobile-only" style={{ cursor: 'pointer', marginRight: '10px' }} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
           <Menu size={28} />
@@ -253,6 +237,9 @@ const Header = () => {
         {headerMenus.map(menu => (
           <a key={menu.menu_id} href={menu.url} onClick={(e) => handleNavigation(e, menu.url)} className="ecom-bottom-link">{menu.label}</a>
         ))}
+        <a href="/app/app-release.apk" download className="ecom-bottom-link" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px', color: '#3DDC84', fontWeight: 'bold', backgroundColor: 'rgba(61, 220, 132, 0.1)', padding: '5px 15px', borderRadius: '20px' }}>
+          <FaAndroid size={18} /> Download App
+        </a>
       </div>
 
       {/* Mobile Menu Dropdown Overlay */}
@@ -269,6 +256,9 @@ const Header = () => {
           {headerMenus.map(menu => (
             <a key={menu.menu_id} href={menu.url} className="ecom-bottom-link" style={{ color: '#111', padding: '15px 20px', borderBottom: '1px solid #f1f5f9' }} onClick={(e) => handleNavigation(e, menu.url)}>{menu.label}</a>
           ))}
+          <a href="/app/app-release.apk" download className="ecom-bottom-link" style={{ color: '#10b981', fontWeight: 'bold', padding: '15px 20px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <FaAndroid size={20} /> Download Android App
+          </a>
           <a href="/book" className="ecom-bottom-link" style={{ color: '#111', padding: '15px 20px', borderBottom: '1px solid #f1f5f9' }} onClick={(e) => handleNavigation(e, '/book')}>Book Now</a>
           <a href={user ? (user.role === 'ADMIN' ? '/dashboard' : '/user-dashboard') : '/profile'} className="ecom-bottom-link" style={{ color: '#111', padding: '15px 20px' }} onClick={(e) => handleNavigation(e, user ? (user.role === 'ADMIN' ? '/dashboard' : '/user-dashboard') : '/profile')}>Your Account</a>
         </div>

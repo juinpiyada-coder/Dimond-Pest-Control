@@ -130,7 +130,8 @@ const Dashboard = () => {
     try {
       const result = await apiCall('/users');
       if (Array.isArray(result)) {
-        setUsers(result);
+        // System users should only include Admins (1) and Employees (3)
+        setUsers(result.filter(u => u.role_id == 1 || u.role_id == 3));
       } else if (result && result.error) {
         throw new Error(result.error);
       } else {
@@ -212,8 +213,8 @@ const Dashboard = () => {
     try {
       const result = await apiCall('/users');
       if (Array.isArray(result)) {
-        // Filter only customers (role_id 5)
-        setCustomers(result.filter(u => u.role_id == 5));
+        // Filter only customers (role_id 2)
+        setCustomers(result.filter(u => u.role_id == 2));
       } else if (result && result.error) {
         throw new Error(result.error);
       } else {

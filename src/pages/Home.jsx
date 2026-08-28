@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Home as HomeIcon, Video, Grid, User, ShoppingCart, MapPin, Search, Menu, X, ArrowRight, Bug, Activity, Shield, Clock, ThumbsUp, Star, ChevronDown, ChevronLeft, ChevronRight, CheckCircle2, PhoneCall, Quote, Building, Bird, Leaf } from 'lucide-react';
+import { Home as HomeIcon, Video, Grid, User, ShoppingCart, MapPin, Search, Menu, X, ArrowRight, Bug, Activity, Shield, Clock, ThumbsUp, Star, ChevronDown, ChevronLeft, ChevronRight, CheckCircle2, PhoneCall, Quote, Building, Bird, Leaf, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { GiRat, GiAnt } from 'react-icons/gi';
 import { FaBug, FaBugs, FaMosquito, FaLocust } from 'react-icons/fa6';
-import { FaBed } from 'react-icons/fa';
+import { FaBed, FaAndroid } from 'react-icons/fa';
 import { useQuery } from '@tanstack/react-query';
 import { apiCall } from '../utils/api';
 import CookieConsent from '../components/CookieConsent';
 import Chatbot from '../components/Chatbot';
+import SEO from '../components/SEO';
 
 import slider1 from '../assets/slider/slider-1.png';
 import slider2 from '../assets/slider/slider-2.png';
@@ -129,6 +130,18 @@ const Home = () => {
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
   const loggedInUser = JSON.parse(localStorage.getItem('user') || 'null');
 
+  const [showNotice, setShowNotice] = useState(false);
+
+  useEffect(() => {
+    // Show the popup notice after a short delay every time the home page is visited
+    const timer = setTimeout(() => setShowNotice(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const closeNotice = () => {
+    setShowNotice(false);
+  };
+
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!loggedInUser) {
@@ -180,11 +193,30 @@ const Home = () => {
   ];
 
   const faqs = [
-    { question: "1. What pests do you treat?", answer: "We handle a wide range of pests, including ants, rodents, cockroaches, termites, and more." },
-    { question: "2. How often are treatments needed?", answer: "The frequency of treatments depends on the type of pest and the severity of the infestation. We provide customized maintenance plans tailored to your needs." },
-    { question: "3. Are your treatments safe for pets and children?", answer: "Yes, we use eco-friendly and industry-approved chemicals that are safe for your family, children, and pets." },
-    { question: "4. What can I expect during a treatment?", answer: "Our technicians will perform a thorough inspection, apply targeted treatments to affected areas, and provide recommendations to prevent future infestations." },
-    { question: "5. Do you offer warranties or guarantees?", answer: "Yes, we ensure complete pest removal and offer warranties on our long-term protection packages. If pests return, so do we!" }
+    { 
+      question: "1. What types of pests does Diamond Pest Control treat?", 
+      answer: "We offer certified treatments for all common pests including <strong>Termites (Deemak)</strong>, <strong>Cockroaches</strong>, <strong>Bed Bugs</strong>, <strong>Rodents (Rats & Mice)</strong>, <strong>Mosquitoes</strong>, <strong>Ants</strong>, <strong>Wood Borers</strong>, <strong>Lizards</strong>, and <strong>Commercial Pest Management</strong>." 
+    },
+    { 
+      question: "2. Are your chemicals and treatments safe for children and pets?", 
+      answer: "<strong>Yes, 100% safe.</strong> We strictly use government-approved (CIB & WHO certified), eco-friendly, and odorless formulations that provide maximum pest protection without posing health risks to family members, seniors, or pets." 
+    },
+    { 
+      question: "3. Do I need to vacate my house or empty the kitchen during treatment?", 
+      answer: "For general cockroach and herbal treatments, <strong>no vacation or kitchen emptying is necessary</strong>. Our odorless gel baiting technology allows you to carry on your daily routine completely undisturbed." 
+    },
+    { 
+      question: "4. How often are pest control treatments recommended?", 
+      answer: "We recommend a preventive quarterly service (every 3 to 4 months) or an <strong>Annual Maintenance Contract (AMC)</strong> for year-round protection against recurring infestations." 
+    },
+    { 
+      question: "5. Do you provide a service warranty or guarantee?", 
+      answer: "<strong>Yes, absolutely.</strong> All our services come with dedicated warranties. If target pests reappear during the guarantee period, our experts will re-treat your premises free of charge." 
+    },
+    { 
+      question: "6. How quickly can your technicians visit my property in Kolkata?", 
+      answer: "We offer <strong>same-day inspection and emergency dispatch</strong> across Kolkata and surrounding areas with flexible booking slots suited to your convenience." 
+    }
   ];
 
   const fadeInUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } };
@@ -221,6 +253,13 @@ const Home = () => {
 
   return (
     <div className="fk-home-container">
+      <SEO
+        title="Best Pest Control in Kolkata | Pest Control Golf Green, Jadavpur, Garia, Salt Lake, Behala"
+        description="Diamond Pest Control is Kolkata's top-rated pest control service. Fast, safe, and certified extermination across Golf Green, Jadavpur, Tollygunge, Garia, Gariahat, Kasba, Behala, Salt Lake, New Town, Rajarhat & Dum Dum."
+        keywords="Pest Control Golf Green, Pest Control Jadavpur, Pest Control Tollygunge, Pest Control Garia, Pest Control Gariahat, Pest Control Dhakuria, Pest Control Kasba, Pest Control Ballygunge, Pest Control Lake Gardens, Pest Control Bansdroni, Pest Control Behala, Pest Control New Alipore, Pest Control Alipore, Pest Control Park Circus, Pest Control Rash Behari, Pest Control Kalighat, Pest Control Santoshpur, Pest Control Joka, Pest Control Dum Dum, Pest Control Salt Lake, Pest Control Rajarhat, Pest Control New Town, Pest Control Kestopur, Pest Control Baguiati, Pest Control Lake Town, Pest Control Shyambazar, Pest Control Maniktala, Pest Control Sealdah, Pest Control Tangra, Pest Control Topsia, pest control Kolkata, best pest control Kolkata"
+        url="/"
+      />
+
       {/* Sidebar Overlay */}
       <div
         className={`fk-sidebar-overlay ${isSidebarOpen ? 'open' : ''}`}
@@ -294,6 +333,17 @@ const Home = () => {
         </div>
       </div>
 
+      {/* App Download Banner */}
+      <section style={{ backgroundColor: '#2A329F', color: 'white', padding: 'clamp(30px, 5vw, 50px) 20px', textAlign: 'center', margin: '20px auto', borderRadius: 'clamp(10px, 3vw, 20px)', maxWidth: '95%' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', marginBottom: '15px', fontWeight: '800', lineHeight: 1.2 }}>Experience Seamless Booking</h2>
+          <p style={{ fontSize: 'clamp(0.9rem, 3vw, 1.1rem)', marginBottom: '30px', opacity: 0.9, lineHeight: 1.5 }}>Download the Diamond Pest Control app for exclusive offers, faster service requests, and easy booking tracking directly from your phone.</p>
+          <a href="/app/app-release.apk" download className="btn" style={{ backgroundColor: '#FFEE00', color: '#1e293b', padding: 'clamp(10px, 2vw, 14px) clamp(20px, 4vw, 35px)', borderRadius: '30px', fontWeight: 'bold', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.2)', transition: 'transform 0.2s' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
+            <FaAndroid size={24} color="#10b981" /> Download Our App
+          </a>
+        </div>
+      </section>
+
 
 
       {/* Inspection Section */}
@@ -309,14 +359,14 @@ const Home = () => {
             </p>
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
               <Link to="/book" className="btn" style={{ backgroundColor: 'var(--primary, #FFEE00)', color: '#1e293b', fontWeight: 'bold', padding: '12px 25px', borderRadius: '30px', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', border: 'none', cursor: 'pointer', transition: 'transform 0.2s', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }} onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
-                <CheckCircle2 size={20} /> Book Free Inspection
+                <CheckCircle2 size={20} /> Book  Inspection
               </Link>
               <Link to="/contact" className="btn" style={{ backgroundColor: 'transparent', color: 'white', fontWeight: 'bold', padding: '12px 25px', borderRadius: '30px', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', border: '2px solid white', cursor: 'pointer', transition: 'all 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'white'; e.currentTarget.style.color = 'var(--secondary, #2A329F)'; }} onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'white'; }}>
                 <PhoneCall size={20} /> Contact Us Now
               </Link>
             </div>
           </motion.div>
-          
+
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
             <div style={{ background: 'rgba(255,255,255,0.1)', padding: '30px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.2)', width: '100%', maxWidth: '400px' }}>
               <h3 style={{ fontSize: '1.4rem', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '10px', color: 'white' }}>What to expect?</h3>
@@ -548,7 +598,7 @@ const Home = () => {
                 ))}
               </motion.div>
             </div>
-            
+
             {/* Submit Review Form */}
             <div className="mt-12" style={{ maxWidth: '600px', margin: '3rem auto 0', background: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)' }}>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1.5rem', textAlign: 'center' }}>Leave a Review</h3>
@@ -557,10 +607,10 @@ const Home = () => {
                   <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>Rating</label>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     {[1, 2, 3, 4, 5].map(star => (
-                      <Star 
-                        key={star} 
-                        size={28} 
-                        fill={star <= reviewForm.rating ? '#fbbf24' : 'none'} 
+                      <Star
+                        key={star}
+                        size={28}
+                        fill={star <= reviewForm.rating ? '#fbbf24' : 'none'}
                         color={star <= reviewForm.rating ? '#fbbf24' : '#cbd5e1'}
                         style={{ cursor: 'pointer', transition: 'all 0.2s' }}
                         onClick={() => setReviewForm(prev => ({ ...prev, rating: star }))}
@@ -572,17 +622,17 @@ const Home = () => {
                 </div>
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>Your Review</label>
-                  <textarea 
+                  <textarea
                     value={reviewForm.review_text}
                     onChange={(e) => setReviewForm(prev => ({ ...prev, review_text: e.target.value }))}
-                    rows="4" 
+                    rows="4"
                     placeholder="Tell us about your experience..."
                     style={{ width: '100%', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid #cbd5e1', resize: 'vertical' }}
                     required
                   ></textarea>
                 </div>
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={isSubmittingReview}
                   style={{ padding: '0.75rem 1.5rem', backgroundColor: 'var(--secondary, #2A329F)', color: 'white', fontWeight: 'bold', border: 'none', borderRadius: '0.5rem', cursor: isSubmittingReview ? 'not-allowed' : 'pointer', opacity: isSubmittingReview ? 0.7 : 1 }}
                 >
@@ -590,7 +640,7 @@ const Home = () => {
                 </button>
               </form>
             </div>
-            
+
           </div>
         </section>
 
@@ -602,8 +652,9 @@ const Home = () => {
               <motion.h2 variants={fadeInLeft} className="section-title text-left">Have Any Question?</motion.h2>
               <motion.h3 variants={fadeInLeft} className="sub-heading mt-4">Professional Residential And Commercial pest control service</motion.h3>
               <motion.p variants={fadeInLeft}>Diamond Pest Control: Your ultimate pest solution. We offer expert residential and commercial pest control services. Our skilled technicians use safe and effective methods to eliminate infestations. Enjoy peace of mind with our comprehensive protection plans.</motion.p>
-              <motion.div variants={fadeInLeft} className="mt-8">
+              <motion.div variants={fadeInLeft} className="mt-8" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                 <Link to="/contact" className="btn btn-primary">Contact Us</Link>
+                <Link to="/faq" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>View All FAQs</Link>
               </motion.div>
             </motion.div>
             <motion.div className="faq-list" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}>
@@ -627,6 +678,45 @@ const Home = () => {
 
       <CookieConsent />
       <Chatbot />
+
+      {/* Popup Notice */}
+      {showNotice && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
+          backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 99999,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div style={{
+            backgroundColor: 'white', padding: 'clamp(20px, 5vw, 40px) clamp(15px, 4vw, 30px)', borderRadius: '15px',
+            maxWidth: '450px', width: '90%', position: 'relative', textAlign: 'center',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+            maxHeight: '90vh', overflowY: 'auto'
+          }}>
+            <button
+              onClick={closeNotice}
+              style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+            >
+              <X size={24} />
+            </button>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '15px' }}>
+              <div style={{ background: 'rgba(42, 50, 159, 0.1)', padding: '15px', borderRadius: '50%' }}>
+                <FaAndroid size={40} color="#10b981" />
+              </div>
+            </div>
+            <h2 style={{ color: '#2A329F', marginBottom: '15px', fontSize: 'clamp(1.4rem, 4vw, 1.8rem)', fontWeight: 'bold' }}>Important Notice</h2>
+            <p style={{ color: '#333', marginBottom: '25px', fontSize: 'clamp(0.9rem, 3vw, 1.05rem)', lineHeight: 1.5 }}>
+              Welcome to Diamond Pest Control! We are excited to announce our new mobile app. Download it now to manage your bookings and get exclusive offers!
+            </p>
+            <a href="/app/app-release.apk" download onClick={closeNotice} style={{
+              backgroundColor: '#2A329F', color: 'white', padding: '12px 25px', borderRadius: '8px',
+              textDecoration: 'none', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%',
+              fontSize: 'clamp(0.9rem, 3vw, 1rem)'
+            }}>
+              <FaAndroid size={20} color="#10b981" /> Download App Now
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
