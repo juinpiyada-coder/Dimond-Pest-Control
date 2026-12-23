@@ -248,6 +248,57 @@ const Services = () => {
           )}
         </div>
       </section>
+
+      {/* Featured Service Posters Section */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <h2 className="section-title">Featured Service Highlights</h2>
+          <p style={{ textAlign: 'center', color: 'var(--text-muted)', maxWidth: '700px', margin: '-20px auto 40px', fontSize: '1.05rem' }}>
+            Explore our specialized pest control packages and Kolkata service highlights.
+          </p>
+
+          <motion.div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+              gap: '25px'
+            }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={staggerContainer}
+          >
+            {[
+              { src: '/Services/posters/bed-bug-control.jpg', alt: 'Bed Bug Control Service in Kolkata' },
+              { src: '/Services/posters/pest-control-kolkata-1.jpg', alt: 'Diamond Pest Control Service in Kolkata - 30+ Years of Trust' },
+              { src: '/Services/posters/cockroach-control.jpg', alt: 'Cockroach Control Service in Kolkata' },
+              { src: '/Services/posters/termite-control-1.jpg', alt: 'Termite Control Service in Kolkata' },
+              { src: '/Services/posters/termite-control-2.jpg', alt: 'Termite Control Service in Kolkata - Up to 10 Years Warranty' },
+              { src: '/Services/posters/pest-control-kolkata-2.jpg', alt: 'Pest Control Service in Kolkata - Safe Home, Healthy Life' }
+            ].map((poster, index) => (
+              <motion.div
+                key={`poster-${index}`}
+                variants={fadeInUp}
+                whileHover={{ y: -6 }}
+                style={{
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  boxShadow: 'var(--shadow-md)',
+                  border: '1px solid var(--border-color)',
+                  backgroundColor: 'var(--bg-white)'
+                }}
+              >
+                <img
+                  src={poster.src}
+                  alt={poster.alt}
+                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
+                  loading="lazy"
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };
