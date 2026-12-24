@@ -5,16 +5,35 @@ const Cockroaches = () => {
   return (
     <ServiceLayout
       serviceName="Cockroaches"
-      title="Effective Cockroach Control Service"
+      title="Professional Cockroach Control Services in Kolkata"
       description={
         <>
-          Cockroaches are among the most common and stubborn household pests. They thrive in dark, damp areas like kitchens and bathrooms, scavenging for food at night. Not only are they an unsightly nuisance, but cockroaches also carry harmful bacteria, pathogens, and allergens that can contaminate your food and trigger asthma or allergies. Diamond Pest Control provides specialized cockroach eradication services to restore sanitation and safety to your property.
+          Are cockroaches troubling your home, kitchen, office or commercial space? Diamond Pest Control provides professional cockroach control services in Kolkata to help protect your property from unwanted pests.
           <br /><br />
-          <strong>Health Risks & Hygiene Issues</strong><br />
-          A cockroach infestation is a serious threat to your family's health. They leave behind droppings and shed skins that can exacerbate respiratory issues. Because they breed exponentially, a small problem can turn into a massive infestation within weeks. Cockroaches are highly resilient to off-the-shelf sprays, often requiring professional-grade gel baits and insect growth regulators to truly break their breeding cycle.
+          Cockroaches can spread germs, contaminate food and create unhygienic conditions. Our professional pest control solutions are designed to target cockroach infestations, including hidden breeding and nesting areas.
           <br /><br />
-          <strong>Professional Cockroach Extermination</strong><br />
-          Say goodbye to cockroaches with Diamond Pest Control Pvt. Ltd. We provide highly effective cockroach treatments in Kolkata using odorless, advanced gel baiting technology that targets roaches at their source without requiring you to empty your kitchen. Enjoy a hygienic, pest-free environment by booking our certified cockroach control experts today!
+          With over 30 years of experience, Diamond Pest Control offers reliable and effective cockroach management solutions for residential and commercial properties.
+          <br /><br />
+          <strong>Why Choose Diamond Pest Control?</strong><br />
+          • 30+ years of pest control experience.<br />
+          • Professional and trained technicians.<br />
+          • Effective cockroach treatment solutions.<br />
+          • Residential and commercial pest control.<br />
+          • Treatment for kitchens, bathrooms and drainage areas.<br />
+          • Affordable pest control packages.<br />
+          • Customer-focused service across Kolkata.
+          <br /><br />
+          <strong>Types of Cockroaches We Control</strong><br />
+          • German Cockroaches<br />
+          • American Cockroaches<br />
+          • Oriental Cockroaches<br />
+          • Brown-Banded Cockroaches
+          <br /><br />
+          <strong>Our Cockroach Treatment Process</strong><br />
+          1. <strong>Inspection:</strong> We identify cockroach activity and potential hiding places.<br />
+          2. <strong>Treatment:</strong> We apply suitable professional pest control methods based on the infestation.<br />
+          3. <strong>Targeted Application:</strong> Special attention is given to kitchen cabinets, cracks, corners, drains and other hiding areas.<br />
+          4. <strong>Prevention Guidance:</strong> We provide practical recommendations to reduce future cockroach infestations.
         </>
       }
       image="/Services/cockroach-service.png"
