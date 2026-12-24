@@ -599,6 +599,11 @@ const Home = () => {
               </motion.div>
             </div>
 
+            {/* Elfsight Google Reviews */}
+            <div className="mt-10">
+              <div className="elfsight-app-5a24933f-ccb3-4435-a971-a3359490fb39" data-elfsight-app-lazy></div>
+            </div>
+
             {/* Submit Review Form */}
             <div className="mt-12" style={{ maxWidth: '600px', margin: '3rem auto 0', background: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)' }}>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1.5rem', textAlign: 'center' }}>Leave a Review</h3>
