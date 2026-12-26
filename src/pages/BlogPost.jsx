@@ -153,6 +153,7 @@ const BlogPost = () => {
           keywords={`Pest Control Golf Green, Pest Control Jadavpur, Pest Control Tollygunge, Pest Control Garia, Pest Control Kasba, Pest Control Behala, Pest Control Salt Lake, Pest Control New Town, ${blog.title}, pest control blog Kolkata`}
           url={`/blog/${getBlogSlug(blog)}`}
           image={blog.featured_image}
+          type="article"
         />
       )}
       {/* Hero Section */}
