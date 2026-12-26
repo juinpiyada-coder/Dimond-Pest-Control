@@ -312,31 +312,32 @@ const Home = () => {
         <div
           style={{
             position: 'absolute',
-            top: '18px',
+            top: 'clamp(8px, 2vw, 18px)',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 20,
             background: 'linear-gradient(90deg, rgba(30, 58, 138, 0.92), rgba(23, 37, 84, 0.95))',
             border: '2px solid var(--primary, #FACC15)',
             color: '#ffffff',
-            padding: '10px 26px',
+            padding: 'clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 24px)',
             borderRadius: '999px',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
-            whiteSpace: 'nowrap',
+            justifyContent: 'center',
+            gap: '6px',
+            width: 'max-content',
             maxWidth: '92vw',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
+            textAlign: 'center',
+            lineHeight: 1.3,
           }}
         >
-          <span style={{ fontSize: '1.3rem' }}>🎄</span>
-          <span style={{ fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.3px' }}>
-            <span style={{ color: 'var(--primary, #FACC15)' }}>Happy Christmas</span> &amp; Wishing You a{' '}
+          <span style={{ fontSize: 'clamp(0.95rem, 3vw, 1.3rem)', flexShrink: 0 }}>🎄</span>
+          <span style={{ fontWeight: 700, fontSize: 'clamp(0.72rem, 2.6vw, 0.95rem)', letterSpacing: '0.2px' }}>
+            <span style={{ color: 'var(--primary, #FACC15)' }}>Happy Christmas</span> &amp;{' '}
             <span style={{ color: 'var(--primary, #FACC15)' }}>Happy New Year!</span>
           </span>
-          <span style={{ fontSize: '1.3rem' }}>🎅</span>
+          <span style={{ fontSize: 'clamp(0.95rem, 3vw, 1.3rem)', flexShrink: 0 }}>🎅</span>
         </div>
 
         {sliderImages.map((img, index) => (
