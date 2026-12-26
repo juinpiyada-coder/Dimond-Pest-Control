@@ -111,6 +111,29 @@ const FifaLoader = () => {
       <div className="pest-background-glow"></div>
 
       <div className="loader-content">
+        {/* Animated Santa Claus */}
+        <motion.div
+          animate={{
+            y: [0, -14, 0],
+            rotate: [-6, 6, -6],
+            scale: [1, 1.08, 1],
+          }}
+          transition={{
+            duration: 2.2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          style={{
+            fontSize: '3.5rem',
+            marginBottom: '0.75rem',
+            filter: 'drop-shadow(0 6px 14px rgba(250, 204, 21, 0.4))',
+            userSelect: 'none',
+          }}
+          aria-label="Santa Claus"
+        >
+          🎅
+        </motion.div>
+
         {/* Animated Shield / Logo Icon */}
         <div className="shield-wrapper">
           {/* Radar Ring 1 */}

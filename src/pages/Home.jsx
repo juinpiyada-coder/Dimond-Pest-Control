@@ -307,7 +307,38 @@ const Home = () => {
 
 
       {/* Hero Slider */}
-      <div className="hero-slider-container">
+      <div className="hero-slider-container" style={{ position: 'relative' }}>
+        {/* Festive Christmas & New Year Banner */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '18px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 20,
+            background: 'linear-gradient(90deg, rgba(30, 58, 138, 0.92), rgba(23, 37, 84, 0.95))',
+            border: '2px solid var(--primary, #FACC15)',
+            color: '#ffffff',
+            padding: '10px 26px',
+            borderRadius: '999px',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            whiteSpace: 'nowrap',
+            maxWidth: '92vw',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          <span style={{ fontSize: '1.3rem' }}>🎄</span>
+          <span style={{ fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.3px' }}>
+            <span style={{ color: 'var(--primary, #FACC15)' }}>Happy Christmas</span> &amp; Wishing You a{' '}
+            <span style={{ color: 'var(--primary, #FACC15)' }}>Happy New Year!</span>
+          </span>
+          <span style={{ fontSize: '1.3rem' }}>🎅</span>
+        </div>
+
         {sliderImages.map((img, index) => (
           <img
             key={index}

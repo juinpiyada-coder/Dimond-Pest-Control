@@ -7,6 +7,7 @@ import Footer from './components/Layout/Footer';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import FifaLoader from './components/FifaLoader';
+import Snowfall from './components/Snowfall';
 
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -73,6 +74,7 @@ function App() {
 
   return (
       <Router>
+      <Snowfall />
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="colored" />
       <Routes>
         {/* Main Website Routes (Wrapped with Header/Footer) */}
