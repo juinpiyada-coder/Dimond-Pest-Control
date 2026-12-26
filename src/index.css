@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #FFEE00;
-  --primary-hover: #e5d600;
-  --secondary: #2A329F;
-  --secondary-hover: #222880;
+  /* 60-30-10 Golden Ratio Yellow & Blue Theme */
+  /* 10% Accent: Vibrant Golden Yellow */
+  --primary: #FACC15;
+  --primary-hover: #EAB308;
+  --primary-light: #FEF9C3;
 
-  --bg-color: #f8f9fa;
-  --bg-white: #ffffff;
-  --text-dark: #333333;
-  --text-muted: #6c757d;
-  --text-light: #ffffff;
-  --border-color: #e0e0e0;
+  /* 30% Secondary: Deep Royal Blue */
+  --secondary: #1E3A8A;
+  --secondary-hover: #1D4ED8;
+  --secondary-dark: #172554;
+
+  /* 60% Dominant: Clean Light Neutrals */
+  --bg-color: #F8FAFC;
+  --bg-white: #FFFFFF;
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --text-light: #FFFFFF;
+  --border-color: #E2E8F0;
 
   --header-height: 70px;
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(30, 58, 138, 0.12);
 }
 
 * {
