@@ -32,5 +32,8 @@ jobs:
           server: ftp.diamondpestcontrolpvt.com
           username: u664829001.Globeforge
           password: ${{ secrets.FTP_PASSWORD || 'Juin@786' }}
+          protocol: ftp
+          port: 21
+          timeout: 120000
           local-dir: ./dist/
           server-dir: ./
