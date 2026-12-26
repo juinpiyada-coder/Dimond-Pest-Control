@@ -367,7 +367,7 @@ const Home = () => {
       {/* App Download Banner */}
       <section style={{ backgroundColor: '#2A329F', color: 'white', padding: 'clamp(30px, 5vw, 50px) 20px', textAlign: 'center', margin: '20px auto', borderRadius: 'clamp(10px, 3vw, 20px)', maxWidth: '95%' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', marginBottom: '15px', fontWeight: '800', lineHeight: 1.2 }}>Experience Seamless Booking</h2>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', marginBottom: '15px', fontWeight: '800', lineHeight: 1.2, color: '#ffffff' }}>Experience Seamless Booking</h2>
           <p style={{ fontSize: 'clamp(0.9rem, 3vw, 1.1rem)', marginBottom: '30px', opacity: 0.9, lineHeight: 1.5 }}>Download the Diamond Pest Control app for exclusive offers, faster service requests, and easy booking tracking directly from your phone.</p>
           <a href="/app/app-release.apk" download className="btn" style={{ backgroundColor: '#FFEE00', color: '#1e293b', padding: 'clamp(10px, 2vw, 14px) clamp(20px, 4vw, 35px)', borderRadius: '30px', fontWeight: 'bold', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.2)', transition: 'transform 0.2s' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
             <FaAndroid size={24} color="#10b981" /> Download Our App
