@@ -6,7 +6,7 @@ const Snowfall = () => {
     const size = 10 + (i % 4) * 5;
     const duration = 6 + (i % 6) * 2;
     const delay = -(i % 7) * 1.5;
-    const opacity = 0.45 + (i % 4) * 0.15;
+    const opacity = 0.7 + (i % 3) * 0.1;
 
     return { id: i, left, size, duration, delay, opacity };
   });
@@ -43,9 +43,9 @@ const Snowfall = () => {
             top: '-10vh',
             left: flake.left,
             fontSize: `${flake.size}px`,
-            color: '#ffffff',
+            color: flake.id % 2 === 0 ? '#38BDF8' : '#0EA5E9',
             opacity: flake.opacity,
-            textShadow: '0 0 6px rgba(255, 255, 255, 0.8)',
+            textShadow: '0 0 8px rgba(14, 165, 233, 0.45), 0 0 2px rgba(255, 255, 255, 0.9)',
             animation: `snowfall-fall ${flake.duration}s linear ${flake.delay}s infinite`,
             userSelect: 'none',
           }}
