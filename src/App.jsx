@@ -8,6 +8,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import FifaLoader from './components/FifaLoader';
 import Snowfall from './components/Snowfall';
+import NewYearPopup from './components/NewYearPopup';
 
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -75,6 +76,7 @@ function App() {
   return (
       <Router>
       <Snowfall />
+      <NewYearPopup />
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="colored" />
       <Routes>
         {/* Main Website Routes (Wrapped with Header/Footer) */}
