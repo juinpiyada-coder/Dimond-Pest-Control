@@ -132,7 +132,7 @@ h4 {
 }
 
 .footer-text {
-  color: #aaaaaa;
+  color: #E0F2FE;
   margin-bottom: 20px;
 }
 
@@ -165,7 +165,7 @@ h4 {
 }
 
 .footer-links a {
-  color: #aaaaaa;
+  color: #E0F2FE;
   transition: color 0.2s ease;
 }
 
@@ -183,14 +183,14 @@ h4 {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #aaaaaa;
+  color: #E0F2FE;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding: 20px 0;
   text-align: center;
-  color: #888888;
+  color: #BAE6FD;
   font-size: 0.9rem;
 }
 
@@ -1259,7 +1259,7 @@ h4 {
 
 /* Footer Container */
 .footer {
-  background: linear-gradient(135deg, var(--secondary, #2A329F) 0%, #1e3a8a 60%, #dca800 100%);
+  background: linear-gradient(135deg, #0C4A6E 0%, #0369A1 55%, #0EA5E9 100%);
   color: var(--bg-color);
   padding-top: 60px;
 }
