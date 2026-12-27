@@ -26,14 +26,14 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ftp.diamondpestcontrolpvt.com
-          username: u664829001.Globeforge
-          password: ${{ secrets.FTP_PASSWORD || 'Juin@786' }}
-          protocol: ftp
-          port: 21
-          timeout: 120000
-          local-dir: ./dist/
-          server-dir: ./
+      - name: Deploy via FTP (lftp)
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -u "u664829001.Globeforge,${{ secrets.FTP_PASSWORD || 'Juin@786' }}" ftp://ftp.diamondpestcontrolpvt.com -e "
+            set ftp:ssl-allow no;
+            set ftp:passive-mode true;
+            set net:timeout 30;
+            set net:max-retries 3;
+            mirror -R --delete --verbose ./dist/ ./;
+            quit
+          "
