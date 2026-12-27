@@ -14,7 +14,7 @@ const Footer = () => {
 
   return (
     <footer className="footer" style={{
-      background: 'linear-gradient(135deg, #1e2682 0%, #1e3a8a 52%, #caa008 100%)',
+      background: 'var(--secondary)',
       color: '#e2e8f0',
       paddingTop: '55px',
       position: 'relative',
