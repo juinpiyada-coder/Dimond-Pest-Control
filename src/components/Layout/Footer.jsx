@@ -353,6 +353,18 @@ const Footer = () => {
               <span>Mon - Sun: 8:00 AM - 9:00 PM</span>
             </li>
           </ul>
+          <div style={{ marginTop: '14px', borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255, 255, 255, 0.2)' }}>
+            <iframe
+              title="Diamond Pest Control Kolkata Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3686.219166703204!2d88.36210179999999!3d22.4959588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027124b87807cf%3A0x8c12ca2ce9f83fde!2sDIAMOND%20PEST%20CONTROL%20(Pest%20Control%20Service%20In%20Kolkata)!5e0!3m2!1sen!2sin!4v1798384355070!5m2!1sen!2sin"
+              width="100%"
+              height="180"
+              style={{ border: 0, display: 'block' }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
         </div>
       </div>
 
