@@ -1570,6 +1570,15 @@ h4 {
   .footer-bottom {
     text-align: center;
   }
+
+  .footer-text,
+  .footer-links a,
+  .footer-contact li,
+  .footer-bottom {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+    color: #ffffff !important;
+  }
 }
 
 
