@@ -8,13 +8,54 @@ const Termites = () => {
       title="Termites - Control Service in Kolkata"
       description={
         <>
-          Termite control service in kolkata is one of the best control services provided by our business. Termites are social insects that live in colonies and feed on wood. They have different castes: workers, soldiers, and reproductives. Often mistaken for ants, they have straight antennae and a broader waist. Termites play a vital role in ecosystems but can cause significant damage to wooden structures. So to avoid destruction from termites avail our termite control service in kolkata.
+          <strong>Different Types of Termites: Identification, Signs and Effective Termite Control</strong>
           <br /><br />
-          <strong>How Termites Damages Property</strong><br />
-          Termites are silent destroyers. They create intricate tunnels within wood, weakening its structure from the inside out. Over time, this hidden damage can lead to sagging floors, crumbling walls, and even structural collapse. Furniture, books, and other wood-based items are also at risk. Early detection is crucial to prevent extensive and costly repairs. Termite control service can prevent your furniture books etc.
+          Termites are among the most destructive household pests. They feed on cellulose found in wood, furniture, paper, cardboard and other materials. A termite infestation can cause serious damage to wooden doors, cupboards, flooring, furniture and even building structures if left untreated.
           <br /><br />
-          <strong>Contact for Pest Control Service</strong><br />
-          Protect Your Property from Termite Damage Don’t let termites silently destroy your home or business. Contact Diamond Pest Control Pvt Ltd for expert termite control services. Our professionals will inspect your property, identify the problem, and provide effective solutions. With years of experience, we offer comprehensive treatments to eliminate termites and prevent future infestations. Safeguard your investment with Diamond Pest Control.
+          Understanding the different types of termites is important for identifying an infestation and choosing the right termite treatment. In Kolkata, termites can become a major concern in residential buildings, offices, commercial properties and warehouses.
+          <br /><br />
+
+          <strong>1. Subterranean Termites</strong><br />
+          Subterranean termites are among the most common and destructive termite species. They generally live underground in colonies and build mud tubes to travel between their nests and food sources.
+          <br /><br />
+          <strong>Common signs:</strong>
+          <ul style={{ paddingLeft: '20px', marginTop: '6px', marginBottom: '10px', listStyleType: 'disc' }}>
+            <li>Mud tubes on walls and foundations.</li>
+            <li>Hollow-sounding wooden furniture.</li>
+            <li>Damaged wooden doors and windows.</li>
+            <li>Termite activity near damp areas.</li>
+          </ul>
+          <strong>Treatment:</strong> Professional soil treatment, drilling and chemical barrier treatment may help control subterranean termite colonies.
+          <br /><br />
+
+          <strong>2. Drywood Termites</strong><br />
+          Drywood termites live directly inside dry wooden materials. Unlike subterranean termites, they do not require contact with soil to establish their colonies. They commonly infest wooden furniture, cupboards, doors, window frames and wooden ceilings.
+          <br /><br />
+          <strong>Common signs:</strong>
+          <ul style={{ paddingLeft: '20px', marginTop: '6px', marginBottom: '10px', listStyleType: 'disc' }}>
+            <li>Small holes in wooden surfaces.</li>
+            <li>Fine, pellet-like termite droppings.</li>
+            <li>Hollow or damaged wooden structures.</li>
+            <li>Powder-like material near furniture.</li>
+          </ul>
+          <strong>Treatment:</strong> Targeted wood treatment and professional termite control methods are used depending on the extent of infestation.
+          <br /><br />
+
+          <strong>3. Dampwood Termites</strong><br />
+          Dampwood termites usually infest wood with high moisture content. They are commonly found in decaying timber, leaking wooden structures and damp areas.
+          <br /><br />
+          <strong>Common signs:</strong>
+          <ul style={{ paddingLeft: '20px', marginTop: '6px', marginBottom: '10px', listStyleType: 'disc' }}>
+            <li>Termite activity in wet wood.</li>
+            <li>Soft and damaged wooden surfaces.</li>
+            <li>Moisture-related wood deterioration.</li>
+            <li>Infested timber in poorly ventilated areas.</li>
+          </ul>
+          <strong>Treatment:</strong> Moisture control, removal of severely damaged wood and suitable professional termite treatment can help prevent further infestation.
+          <br /><br />
+
+          <strong>4. Formosan Subterranean Termites</strong><br />
+          Formosan termites are an aggressive type of subterranean termite. They live in large colonies and can cause extensive damage to wooden structures. They generally require professional inspection and an appropriate termite management plan.
         </>
       }
       image="/Services/termite-service.png"
