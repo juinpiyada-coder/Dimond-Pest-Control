@@ -8,7 +8,11 @@ const AboutUs = () => {
     { name: 'University Agriculture of Kalyani', image: '/about-us/kalyani-univercity.png' },
     { name: 'University Agriculture of Bidhan Chandra', image: '/about-us/University AgricultureofBidhanChandraBiswawar-univercity.png' },
     { name: 'University Agriculture of New Delhi', image: '/about-us/University Agriculture of New Delhi.png' },
-    { name: 'FSSAI', image: '/Clients/fssai.png' }
+    { name: 'FSSAI', image: '/Clients/fssai.png' },
+    { name: 'Pest Control Association of India (PCAI)', image: '/certifications/pcai.jpg' },
+    { name: 'Central Building Research Institute (CBRI), Roorkee', image: '/certifications/cbri.jpg' },
+    { name: 'National Institute of Plant Health Management (NIPHM)', image: '/certifications/niphm.png' },
+    { name: 'National Institute of Rural Development and Panchayati Raj (NIRDPR)', image: '/certifications/nirdpr.png' }
   ];
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -91,9 +95,10 @@ const AboutUs = () => {
             </button>
             
             {trainingItems.map((item, index) => {
+              const half = Math.floor(trainingItems.length / 2);
               let offset = index - activeIndex;
-              if (offset > 2) offset -= 4;
-              else if (offset < -1) offset += 4;
+              if (offset > half) offset -= trainingItems.length;
+              else if (offset < -half) offset += trainingItems.length;
               
               return (
                 <motion.div
