@@ -1,4 +1,4 @@
-import React from 'react';
+ import React from 'react';
 import ServiceLayout from './ServiceLayout';
 
 const Termites = () => {
@@ -16,6 +16,11 @@ const Termites = () => {
           <br /><br />
 
           <strong>1. Subterranean Termites</strong><br />
+          <img
+            src="/Services/termites/subterranean-termite.jpg"
+            alt="Subterranean Termite"
+            style={{ width: '100%', maxWidth: '520px', height: 'auto', borderRadius: '10px', margin: '12px 0', display: 'block', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
+          />
           Subterranean termites are among the most common and destructive termite species. They generally live underground in colonies and build mud tubes to travel between their nests and food sources.
           <br /><br />
           <strong>Common signs:</strong>
@@ -29,6 +34,11 @@ const Termites = () => {
           <br /><br />
 
           <strong>2. Drywood Termites</strong><br />
+          <img
+            src="/Services/termites/drywood-termite.jpg"
+            alt="Drywood Termite"
+            style={{ width: '100%', maxWidth: '520px', height: 'auto', borderRadius: '10px', margin: '12px 0', display: 'block', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
+          />
           Drywood termites live directly inside dry wooden materials. Unlike subterranean termites, they do not require contact with soil to establish their colonies. They commonly infest wooden furniture, cupboards, doors, window frames and wooden ceilings.
           <br /><br />
           <strong>Common signs:</strong>
@@ -55,6 +65,11 @@ const Termites = () => {
           <br /><br />
 
           <strong>4. Formosan Subterranean Termites</strong><br />
+          <img
+            src="/Services/termites/formosan-termite.jpg"
+            alt="Formosan Subterranean Termite"
+            style={{ width: '100%', maxWidth: '520px', height: 'auto', borderRadius: '10px', margin: '12px 0', display: 'block', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
+          />
           Formosan termites are an aggressive type of subterranean termite. They live in large colonies and can cause extensive damage to wooden structures. They generally require professional inspection and an appropriate termite management plan.
         </>
       }
