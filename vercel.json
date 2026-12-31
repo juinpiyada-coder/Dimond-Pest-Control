@@ -17,7 +17,7 @@
       "destination": "/api/blog.js?id=:id"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|api/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
