@@ -352,22 +352,22 @@ const Home = () => {
           <Shield size={400} />
         </div>
         <div className="container" style={{ position: 'relative', zIndex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '30px' }}>
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} style={{ flex: '1 1 500px' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '15px', lineHeight: 1.2, color: 'white' }}>Need a Professional Pest Inspection?</h2>
+          <div style={{ flex: '1 1 500px' }}>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '15px', lineHeight: 1.2, color: 'white' }}>Book a Property Pest Inspection</h2>
             <p style={{ fontSize: '1.1rem', opacity: 0.9, marginBottom: '25px', maxWidth: '600px', lineHeight: 1.6 }}>
-              Don't let pests take over your home or business. Schedule a comprehensive inspection with our experts today and get a customized treatment plan.
+              Get a thorough inspection across Kolkata with a clear written treatment plan and upfront pricing—backed by 30+ years of field experience.
             </p>
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
               <Link to="/book" className="btn" style={{ backgroundColor: 'var(--primary, #FFEE00)', color: '#1e293b', fontWeight: 'bold', padding: '12px 25px', borderRadius: '30px', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', border: 'none', cursor: 'pointer', transition: 'transform 0.2s', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }} onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
-                <CheckCircle2 size={20} /> Book  Inspection
+                <CheckCircle2 size={20} /> Book Inspection
               </Link>
               <Link to="/contact" className="btn" style={{ backgroundColor: 'transparent', color: 'white', fontWeight: 'bold', padding: '12px 25px', borderRadius: '30px', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', border: '2px solid white', cursor: 'pointer', transition: 'all 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'white'; e.currentTarget.style.color = 'var(--secondary, #2A329F)'; }} onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'white'; }}>
                 <PhoneCall size={20} /> Contact Us Now
               </Link>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
+          <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
             <div style={{ background: 'rgba(255,255,255,0.1)', padding: '30px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.2)', width: '100%', maxWidth: '400px' }}>
               <h3 style={{ fontSize: '1.4rem', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '10px', color: 'white' }}>What to expect?</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
@@ -376,7 +376,7 @@ const Home = () => {
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}><Shield size={24} color="var(--primary, #FFEE00)" style={{ flexShrink: 0, marginTop: '2px' }} /> <span>Tailored protection plan and cost estimate</span></li>
               </ul>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -385,9 +385,9 @@ const Home = () => {
       {/* Custom Products Section */}
       <section className="custom-services-section" style={{ padding: '60px 20px', backgroundColor: '#f8fafc' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <motion.h4 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} style={{ color: 'var(--secondary, #2A329F)', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '10px', fontSize: '0.9rem' }}>Our Services</motion.h4>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} style={{ fontSize: '2.4rem', color: '#1e293b', fontWeight: '800', lineHeight: 1.2 }}>Premium Pest Control Services</motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} style={{ color: '#64748b', maxWidth: '600px', margin: '15px auto 0', fontSize: '1.05rem', lineHeight: 1.6 }}>Explore our range of highly effective pest control services for your home and business.</motion.p>
+          <h4 style={{ color: 'var(--secondary, #2A329F)', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '10px', fontSize: '0.9rem' }}>Our Services</h4>
+          <h2 style={{ fontSize: '2.4rem', color: '#1e293b', fontWeight: '800', lineHeight: 1.2 }}>Pest Control Services in Kolkata</h2>
+          <p style={{ color: '#64748b', maxWidth: '600px', margin: '15px auto 0', fontSize: '1.05rem', lineHeight: 1.6 }}>Targeted treatments for termites, cockroaches, bed bugs, rodents, and mosquitoes across homes and commercial spaces.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', maxWidth: '1200px', margin: '0 auto' }}>
@@ -415,7 +415,7 @@ const Home = () => {
               <div className="service-card-content">
                 <h3 className="service-card-title">{service.service_name}</h3>
                 <p className="service-card-desc">
-                  {service.description || 'Professional pest control treatment providing complete eradication and long-term protection for your property.'}
+                  {service.description || 'Targeted residential and commercial treatment with safe, government-approved formulations.'}
                 </p>
                 <div className="service-card-footer">
                   <span style={{ color: 'var(--secondary, #2A329F)', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.95rem' }}>
@@ -487,43 +487,43 @@ const Home = () => {
         {/* Intro Section */}
         <section className="intro-section section-padding container" style={{ marginTop: '20px' }}>
           <div className="intro-grid">
-            <motion.div className="intro-text" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}>
-              <motion.h4 variants={fadeInLeft} className="section-subtitle">Pest Control Professional</motion.h4>
-              <motion.h2 variants={fadeInLeft} className="section-title text-left">Welcome To Diamond Pest Control</motion.h2>
-              <motion.p variants={fadeInLeft}>Are you tired of dealing with cockroaches, termites, bed bugs, or rodents? Don't worry, Diamond Pest Control is here to help. We provide safe, affordable, and effective pest control services to protect your home, office, and surroundings from unwanted pests.</motion.p>
-              <motion.p variants={fadeInLeft}>Our team of trained professionals uses modern equipment and eco-friendly products to ensure complete pest removal without harming your family, pets, or the environment. Whether you're facing a small problem or a major infestation, we're ready to provide fast and reliable solutions.</motion.p>
-              <motion.p variants={fadeInLeft}>We understand that every customer and every property is different. That's why we offer customized pest control plans designed to suit your specific needs. From one-time treatments to regular maintenance services, we make sure your space stays pest-free all year round.</motion.p>
-              <motion.div variants={fadeInLeft} className="intro-actions mt-6">
+            <div className="intro-text">
+              <h4 className="section-subtitle">30+ Years in Kolkata</h4>
+              <h2 className="section-title text-left">Diamond Pest Control</h2>
+              <p>Dealing with cockroaches, termites, bed bugs, or rodents? Diamond Pest Control provides government-approved, odorless, and long-lasting pest treatments for homes, apartments, offices, and commercial properties across Kolkata.</p>
+              <p>Our trained technicians use targeted gel baits, drill-fill-seal anti-termite barriers, and safe formulations that protect your family and pets without disrupting your daily routine.</p>
+              <p>Whether you need a one-time treatment or an annual maintenance contract, we inspect your property first and recommend only what is actually needed.</p>
+              <div className="intro-actions mt-6">
                 <Link to="/contact" className="btn btn-primary"><PhoneCall size={18} /> Call Now</Link>
                 <Link to="/pricing" className="btn btn-secondary">Get a quote</Link>
-              </motion.div>
-            </motion.div>
-            <motion.div className="intro-image" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInRight}>
-              <motion.img whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} src="/hero-img/hero-1.png" alt="Diamond Pest Control professional" className="featured-image rounded-2xl shadow-2xl" />
-            </motion.div>
+              </div>
+            </div>
+            <div className="intro-image">
+              <img src="/hero-img/hero-1.png" alt="Diamond Pest Control professional" className="featured-image rounded-2xl shadow-2xl" />
+            </div>
           </div>
         </section>
 
         {/* Who We Are */}
         <section className="who-we-are bg-light section-padding">
           <div className="container intro-grid">
-            <motion.div className="intro-image" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInLeft}>
-              <motion.img whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} src="/hero-img/hero-2.png" alt="Pest Control Service" className="featured-image rounded-2xl shadow-2xl" />
-            </motion.div>
-            <motion.div className="intro-text" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}>
-              <motion.h4 variants={fadeInRight} className="section-subtitle">WHO WE ARE</motion.h4>
-              <motion.h2 variants={fadeInRight} className="section-title text-left">The Trusted Authority in Pest Control</motion.h2>
-              <motion.p variants={fadeInRight}>At our company, we believe every home and business deserves a safe, clean, and pest-free environment. With years of industry experience, our expert team provides reliable and effective pest control solutions tailored to your needs. From termites and rodents to mosquitoes and cockroaches, we use advanced methods and eco-friendly treatments to protect your property with long-lasting results.</motion.p>
-              <motion.ul variants={staggerContainer} className="checklist">
-                <motion.li variants={fadeInRight}><CheckCircle2 className="check-icon" /> Exceed your expectations</motion.li>
-                <motion.li variants={fadeInRight}><CheckCircle2 className="check-icon" /> Deliver 100% satisfaction</motion.li>
-                <motion.li variants={fadeInRight}><CheckCircle2 className="check-icon" /> Professional Expert</motion.li>
-                <motion.li variants={fadeInRight}><CheckCircle2 className="check-icon" /> Premium support 24/7</motion.li>
-              </motion.ul>
-              <motion.div variants={fadeInRight}>
-                <Link to="/about" className="btn btn-primary mt-6">Discover more</Link>
-              </motion.div>
-            </motion.div>
+            <div className="intro-image">
+              <img src="/hero-img/hero-2.png" alt="Pest Control Service" className="featured-image rounded-2xl shadow-2xl" />
+            </div>
+            <div className="intro-text">
+              <h4 className="section-subtitle">WHO WE ARE</h4>
+              <h2 className="section-title text-left">Trusted Pest Management Since 1995</h2>
+              <p>With over 30 years of hands-on experience in Kolkata, our team handles everything from pre- and post-construction termite protection to kitchen cockroach gel treatments and commercial pest control.</p>
+              <ul className="checklist">
+                <li><CheckCircle2 className="check-icon" /> Govt-approved, low-odor chemicals</li>
+                <li><CheckCircle2 className="check-icon" /> Written service warranty up to 10 years</li>
+                <li><CheckCircle2 className="check-icon" /> Trained & verified technicians</li>
+                <li><CheckCircle2 className="check-icon" /> Transparent pricing with no hidden fees</li>
+              </ul>
+              <div>
+                <Link to="/about" className="btn btn-primary mt-6">About Us</Link>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -561,15 +561,15 @@ const Home = () => {
                   ))}
                 </div>
               </motion.div>
-              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInRight} className="why-choose-checklist-box shadow-2xl">
-                <h3>We Guarantee Quality</h3>
+              <div className="why-choose-checklist-box shadow-2xl">
+                <h3>Our Service Guarantee</h3>
                 <ul className="checklist">
-                  <li><CheckCircle2 className="check-icon" /> Exceed your expectations</li>
-                  <li><CheckCircle2 className="check-icon" /> Deliver 100% satisfaction</li>
-                  <li><CheckCircle2 className="check-icon" /> Professional Expert</li>
-                  <li><CheckCircle2 className="check-icon" /> Premium support 24/7</li>
+                  <li><CheckCircle2 className="check-icon" /> Written warranty on termite treatments</li>
+                  <li><CheckCircle2 className="check-icon" /> Odorless, family- & pet-safe options</li>
+                  <li><CheckCircle2 className="check-icon" /> Trained, uniformed technicians</li>
+                  <li><CheckCircle2 className="check-icon" /> On-time arrival across Kolkata</li>
                 </ul>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -652,16 +652,16 @@ const Home = () => {
         {/* FAQ Section */}
         <section className="faq-section bg-light section-padding">
           <div className="container faq-container">
-            <motion.div className="faq-header" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}>
-              <motion.h4 variants={fadeInLeft} className="section-subtitle">Frequently Asked</motion.h4>
-              <motion.h2 variants={fadeInLeft} className="section-title text-left">Have Any Question?</motion.h2>
-              <motion.h3 variants={fadeInLeft} className="sub-heading mt-4">Professional Residential And Commercial pest control service</motion.h3>
-              <motion.p variants={fadeInLeft}>Diamond Pest Control: Your ultimate pest solution. We offer expert residential and commercial pest control services. Our skilled technicians use safe and effective methods to eliminate infestations. Enjoy peace of mind with our comprehensive protection plans.</motion.p>
-              <motion.div variants={fadeInLeft} className="mt-8" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="faq-header">
+              <h4 className="section-subtitle">Frequently Asked</h4>
+              <h2 className="section-title text-left">Have Any Question?</h2>
+              <h3 className="sub-heading mt-4">Residential & Commercial Pest Control in Kolkata</h3>
+              <p>Find quick answers about our treatment methods, chemical safety, warranty coverage, and booking process. Need help right away? Call us or send a message.</p>
+              <div className="mt-8" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                 <Link to="/contact" className="btn btn-primary">Contact Us</Link>
                 <Link to="/faq" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>View All FAQs</Link>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
             <motion.div className="faq-list" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}>
               {faqs.map((faq, index) => (
                 <motion.div key={index} variants={fadeInRight} className={`faq-item ${openFaq === index ? 'active' : ''}`}>
