@@ -5,35 +5,42 @@ const Cockroaches = () => {
   return (
     <ServiceLayout
       serviceName="Cockroaches"
-      title="Professional Cockroach Control Services in Kolkata"
+      title="Cockroach Control Service"
       description={
         <>
-          Are cockroaches troubling your home, kitchen, office or commercial space? Diamond Pest Control provides professional cockroach control services in Kolkata to help protect your property from unwanted pests.
+          Cockroaches are more than an unsightly nuisance—they are persistent pests that can affect the hygiene, comfort, and safety of any home or workplace. Because they hide deep inside cracks, drains, and warm appliances during the day, spotting even one or two often means a larger colony is already established nearby.
           <br /><br />
-          Cockroaches can spread germs, contaminate food and create unhygienic conditions. Our professional pest control solutions are designed to target cockroach infestations, including hidden breeding and nesting areas.
+          This page explains how to recognize the most common cockroach types, understand why infestations happen, and see how a structured treatment approach clears them out and keeps them from returning.
           <br /><br />
-          With over 30 years of experience, Diamond Pest Control offers reliable and effective cockroach management solutions for residential and commercial properties.
+          <strong>Common Types of Cockroaches</strong><br />
+          Knowing which cockroach you are dealing with helps determine the right treatment approach, as different species prefer different hiding spots and environments.
           <br /><br />
-          <strong>Why Choose Diamond Pest Control?</strong><br />
-          • 30+ years of pest control experience.<br />
-          • Professional and trained technicians.<br />
-          • Effective cockroach treatment solutions.<br />
-          • Residential and commercial pest control.<br />
-          • Treatment for kitchens, bathrooms and drainage areas.<br />
-          • Affordable pest control packages.<br />
-          • Customer-focused service across Kolkata.
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', margin: '12px 0 20px' }}>
+            <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', background: '#fff' }}>
+              <img src="/Services/german-cockroach.jpg" alt="German Cockroach" style={{ width: '100%', height: '160px', objectFit: 'cover', display: 'block' }} />
+              <div style={{ padding: '10px 12px', fontWeight: 600, fontSize: '0.95rem', color: '#0f172a' }}>German Cockroach</div>
+            </div>
+            <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', background: '#fff' }}>
+              <img src="/Services/american-cockroach.jpg" alt="American Cockroach" style={{ width: '100%', height: '160px', objectFit: 'cover', display: 'block' }} />
+              <div style={{ padding: '10px 12px', fontWeight: 600, fontSize: '0.95rem', color: '#0f172a' }}>American Cockroach</div>
+            </div>
+          </div>
+          • <strong>German Cockroach:</strong> Small, light brown to tan, with two dark parallel stripes behind the head. They thrive in warm, humid indoor areas—especially kitchens, behind refrigerators, inside cabinet hinges, and around dishwashers—and reproduce rapidly.<br />
+          • <strong>American Cockroach:</strong> Large, reddish-brown insects often found in drains, sewers, basements, and ground-floor utility areas. They frequently travel indoors through plumbing gaps during wet weather or warm nights.<br />
+          • <strong>Oriental Cockroach:</strong> Dark brown to nearly black and glossy in appearance. They prefer cool, damp, shaded spaces such as under sinks, near leaking pipes, and inside floor drains.
           <br /><br />
-          <strong>Types of Cockroaches We Control</strong><br />
-          • German Cockroaches<br />
-          • American Cockroaches<br />
-          • Oriental Cockroaches<br />
-          • Brown-Banded Cockroaches
+          <strong>Signs of an Infestation</strong><br />
+          Because cockroaches are nocturnal, you may notice indirect signs before you see live insects in daylight:<br />
+          • <strong>Droppings:</strong> Small black specks resembling ground coffee or black pepper along shelves, drawers, and wall edges.<br />
+          • <strong>Odor:</strong> A persistent, musty, or oily smell in enclosed spaces like under-sink cabinets or pantries.<br />
+          • <strong>Egg Cases (Oothecae):</strong> Small, oval, brownish capsules tucked into dark corners, behind appliances, or inside cardboard boxes.<br />
+          • <strong>Shed Skins:</strong> Thin, translucent exoskeletons left behind as young cockroaches grow.
           <br /><br />
-          <strong>Our Cockroach Treatment Process</strong><br />
-          1. <strong>Inspection:</strong> We identify cockroach activity and potential hiding places.<br />
-          2. <strong>Treatment:</strong> We apply suitable professional pest control methods based on the infestation.<br />
-          3. <strong>Targeted Application:</strong> Special attention is given to kitchen cabinets, cracks, corners, drains and other hiding areas.<br />
-          4. <strong>Prevention Guidance:</strong> We provide practical recommendations to reduce future cockroach infestations.
+          <strong>Why Cockroaches Settle In</strong><br />
+          Even spotless spaces can attract cockroaches if the right conditions are present. They look for three essentials:<br />
+          1. <strong>Water:</strong> Dripping faucets, condensation under fridges, standing water in sinks, and damp drain traps.<br />
+          2. <strong>Food:</strong> Unsealed dry goods, crumbs behind stoves, grease buildup, pet food left out overnight, and uncovered garbage bins.<br />
+          3. <strong>Shelter:</strong> Cluttered storage areas, stacked cardboard boxes, peeling wallpaper, and unsealed gaps around plumbing pipes and electrical outlets.
         </>
       }
       image="/Services/cockroach-service.png"
